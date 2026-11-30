@@ -32,7 +32,7 @@ export default function NatalValutinPage() {
     <AnnouncementBar />
     <Header />
     <main id="main-content" tabIndex={-1} className="bg-white pt-[100px] lg:pt-[142px]">
-      <SeasonalCollection campaign={seasonalCampaign(new Date())} />
+      <SeasonalCollection campaign={seasonalCampaign(new Date("2026-12-01T12:00:00-03:00"))} />
     </main>
     <Footer />
   </>;

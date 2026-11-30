@@ -8,65 +8,82 @@ import styles from "./SpringSummerHero.module.css";
 
 const poster = "/media/valutin-spring-summer-carousel-poster.jpg";
 const christmasBanner = "/media/valutin-natal.jpg";
+const christmasVideo = "/media/valutin-natal-vinheta.mp4";
 const christmasDuration = 9000;
 const portraitDuration = 5000;
 
 export default function SpringSummerHero({ content }: { content: PageContent }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [motionAllowed, setMotionAllowed] = useState(false);
-  const [videoPlaying, setVideoPlaying] = useState(false);
+  const [desktop, setDesktop] = useState(false);
+  const [christmasVideoFailed, setChristmasVideoFailed] = useState(false);
+  const [playingVideo, setPlayingVideo] = useState<"christmas" | "film" | null>(null);
   const [slide, setSlide] = useState(0);
   const [paused, setPaused] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
   const firstPortrait = content.heroVideo ? 2 : 1;
   const slideCount = firstPortrait + heroPortraits.length;
   const showingChristmas = slide === 0;
+  const showingChristmasVideo = showingChristmas && desktop && motionAllowed && !christmasVideoFailed;
   const showingFilm = slide === 1 && Boolean(content.heroVideo);
   const showingPhotos = slide >= firstPortrait;
   const currentPortrait = slide - firstPortrait;
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const desktopViewport = window.matchMedia("(min-width: 768px)");
     const syncMotion = () => {
       setMotionAllowed(!preference.matches);
+      if (preference.matches) setPlayingVideo(null);
+    };
+    const syncViewport = () => {
+      setDesktop(desktopViewport.matches);
+      if (!desktopViewport.matches) {
+        setPlayingVideo((current) => current === "christmas" ? null : current);
+      }
     };
     const syncVisibility = () => setPageVisible(!document.hidden);
     syncMotion();
+    syncViewport();
     syncVisibility();
     preference.addEventListener("change", syncMotion);
+    desktopViewport.addEventListener("change", syncViewport);
     document.addEventListener("visibilitychange", syncVisibility);
     return () => {
       preference.removeEventListener("change", syncMotion);
+      desktopViewport.removeEventListener("change", syncViewport);
       document.removeEventListener("visibilitychange", syncVisibility);
     };
   }, []);
 
   useEffect(() => {
     const element = videoRef.current;
-    if (!showingFilm || !element || !motionAllowed) return;
+    if ((!showingFilm && !showingChristmasVideo) || !element || !motionAllowed) return;
     if (paused || !pageVisible) { element.pause(); return; }
     let cancelled = false;
     void element.play().catch(() => {
-      if (!cancelled && !document.hidden) setSlide(firstPortrait);
+      if (cancelled || document.hidden) return;
+      if (showingChristmasVideo) setChristmasVideoFailed(true);
+      else setSlide(firstPortrait);
     });
     return () => { cancelled = true; };
-  }, [firstPortrait, motionAllowed, paused, pageVisible, showingFilm]);
+  }, [firstPortrait, motionAllowed, paused, pageVisible, showingChristmasVideo, showingFilm]);
 
   useEffect(() => {
-    if (showingFilm || paused || !motionAllowed || !pageVisible) return;
+    if (showingChristmasVideo || showingFilm || paused || !motionAllowed || !pageVisible) return;
     const duration = showingChristmas ? christmasDuration : portraitDuration;
     const timer = window.setTimeout(() => setSlide((slide + 1) % slideCount), duration);
     return () => window.clearTimeout(timer);
-  }, [slide, slideCount, showingChristmas, showingFilm, paused, motionAllowed, pageVisible]);
+  }, [slide, slideCount, showingChristmas, showingChristmasVideo, showingFilm, paused, motionAllowed, pageVisible]);
 
   function navigate(direction: number) {
-    setVideoPlaying(false);
+    setPlayingVideo(null);
     setSlide((current) => (current + direction + slideCount) % slideCount);
   }
 
-  function finishFilm() {
-    setVideoPlaying(false);
-    setSlide(firstPortrait);
+  function finishVideo(nextSlide: number) {
+    setPlayingVideo(null);
+    setSlide(nextSlide);
   }
 
   return (
@@ -78,14 +95,20 @@ export default function SpringSummerHero({ content }: { content: PageContent }) 
             <source media="(min-width: 768px)" srcSet="/media/valutin-natal-desktop.jpg" />
             <Image src={christmasBanner} alt="Ilustração de Papai Noel com crianças e presentes da Valutin" fill unoptimized loading="eager" fetchPriority="high" sizes="100vw" className={styles.christmasImage} />
           </picture>
+          {showingChristmasVideo && (
+            <video ref={videoRef} src={christmasVideo} muted playsInline preload="auto" aria-hidden="true"
+              onPlaying={() => setPlayingVideo("christmas")} onEnded={() => finishVideo(1)}
+              onError={() => setChristmasVideoFailed(true)}
+              className={`${styles.christmasVideo} ${playingVideo === "christmas" ? "opacity-100" : "opacity-0"}`} />
+          )}
         </div>
       )}
       <div className={styles.intro} aria-hidden={!showingFilm}>
         {content.heroVideo && <Image src={content.heroPoster || poster} alt="" fill unoptimized sizes="100vw" className="object-cover object-center" />}
         {showingFilm && motionAllowed && (
           <video ref={videoRef} muted playsInline preload="metadata" poster={content.heroPoster || poster} aria-hidden="true"
-            onPlaying={() => setVideoPlaying(true)} onPause={() => setVideoPlaying(false)} onEnded={finishFilm} onError={finishFilm}
-            className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-300 ${videoPlaying ? "opacity-100" : "opacity-0"}`}>
+            onPlaying={() => setPlayingVideo("film")} onPause={() => setPlayingVideo(null)} onEnded={() => finishVideo(firstPortrait)} onError={() => finishVideo(firstPortrait)}
+            className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-300 ${playingVideo === "film" ? "opacity-100" : "opacity-0"}`}>
             <source src={content.heroVideo} type="video/mp4" />
           </video>
         )}

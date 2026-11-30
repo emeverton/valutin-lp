@@ -7,22 +7,28 @@ import { heroPortraits, nextPortrait } from "../lib/hero-slideshow";
 import styles from "./SpringSummerHero.module.css";
 
 const poster = "/media/valutin-spring-summer-carousel-poster.jpg";
+const christmasBanner = "/media/valutin-natal.jpg";
+const christmasDuration = 9000;
+const portraitDuration = 5000;
 
 export default function SpringSummerHero({ content }: { content: PageContent }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [motionAllowed, setMotionAllowed] = useState(false);
   const [videoPlaying, setVideoPlaying] = useState(false);
-  const [portrait, setPortrait] = useState(-1);
+  const [slide, setSlide] = useState(0);
   const [paused, setPaused] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
-  const showingPhotos = portrait >= 0 || !content.heroVideo;
-  const currentPortrait = Math.max(0, portrait);
+  const firstPortrait = content.heroVideo ? 2 : 1;
+  const slideCount = firstPortrait + heroPortraits.length;
+  const showingChristmas = slide === 0;
+  const showingFilm = slide === 1 && Boolean(content.heroVideo);
+  const showingPhotos = slide >= firstPortrait;
+  const currentPortrait = slide - firstPortrait;
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const syncMotion = () => {
       setMotionAllowed(!preference.matches);
-      if (preference.matches) setPortrait((current) => Math.max(0, current));
     };
     const syncVisibility = () => setPageVisible(!document.hidden);
     syncMotion();
@@ -37,32 +43,45 @@ export default function SpringSummerHero({ content }: { content: PageContent }) 
 
   useEffect(() => {
     const element = videoRef.current;
-    if (!element || !motionAllowed) return;
-    if (showingPhotos || paused || !pageVisible) { element.pause(); return; }
+    if (!showingFilm || !element || !motionAllowed) return;
+    if (paused || !pageVisible) { element.pause(); return; }
     let cancelled = false;
     void element.play().catch(() => {
-      if (!cancelled && !document.hidden) setPortrait(0);
+      if (!cancelled && !document.hidden) setSlide(firstPortrait);
     });
     return () => { cancelled = true; };
-  }, [motionAllowed, paused, pageVisible, showingPhotos]);
+  }, [firstPortrait, motionAllowed, paused, pageVisible, showingFilm]);
 
   useEffect(() => {
-    if (!showingPhotos || paused || !motionAllowed || !pageVisible) return;
-    const timer = window.setTimeout(() => setPortrait(nextPortrait(currentPortrait)), 5000);
+    if (showingFilm || paused || !motionAllowed || !pageVisible) return;
+    const duration = showingChristmas ? christmasDuration : portraitDuration;
+    const timer = window.setTimeout(() => setSlide((slide + 1) % slideCount), duration);
     return () => window.clearTimeout(timer);
-  }, [currentPortrait, showingPhotos, paused, motionAllowed, pageVisible]);
+  }, [slide, slideCount, showingChristmas, showingFilm, paused, motionAllowed, pageVisible]);
 
   function navigate(direction: number) {
-    setPortrait(nextPortrait(showingPhotos ? currentPortrait : direction > 0 ? -1 : 0, direction));
+    setVideoPlaying(false);
+    setSlide((current) => (current + direction + slideCount) % slideCount);
+  }
+
+  function finishFilm() {
+    setVideoPlaying(false);
+    setSlide(firstPortrait);
   }
 
   return (
-    <section aria-label="Coleção Primavera–Verão Valutin" aria-roledescription="carrossel" className={`${styles.hero} ${showingPhotos ? styles.photosActive : ""}`}>
-      <div className={styles.intro} aria-hidden={showingPhotos}>
-        <Image src={content.heroPoster || poster} alt="" fill priority unoptimized sizes="100vw" className="object-cover object-center" />
-        {motionAllowed && content.heroVideo && (
-          <video ref={videoRef} autoPlay muted playsInline preload="metadata" poster={content.heroPoster || poster} aria-hidden="true"
-            onPlaying={() => setVideoPlaying(true)} onPause={() => setVideoPlaying(false)} onEnded={() => setPortrait(0)} onError={() => setPortrait(0)}
+    <section aria-label="Destaques do catálogo Valutin" aria-roledescription="carrossel" className={`${styles.hero} ${showingChristmas ? styles.christmasActive : ""} ${showingPhotos ? styles.photosActive : ""}`}>
+      {showingChristmas && (
+        <div className={styles.christmas}>
+          <h1 className="sr-only">O Natal chegou na Valutin</h1>
+          <Image src={christmasBanner} alt="Ilustração de Papai Noel com crianças e presentes da Valutin" fill priority unoptimized sizes="(max-width: 767px) 100vw, 530px" className={styles.christmasImage} />
+        </div>
+      )}
+      <div className={styles.intro} aria-hidden={!showingFilm}>
+        {content.heroVideo && <Image src={content.heroPoster || poster} alt="" fill unoptimized sizes="100vw" className="object-cover object-center" />}
+        {showingFilm && motionAllowed && (
+          <video ref={videoRef} muted playsInline preload="metadata" poster={content.heroPoster || poster} aria-hidden="true"
+            onPlaying={() => setVideoPlaying(true)} onPause={() => setVideoPlaying(false)} onEnded={finishFilm} onError={finishFilm}
             className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-300 ${videoPlaying ? "opacity-100" : "opacity-0"}`}>
             <source src={content.heroVideo} type="video/mp4" />
           </video>
@@ -78,19 +97,19 @@ export default function SpringSummerHero({ content }: { content: PageContent }) 
           </div>;
         })}
       </div>
-      <div className={styles.copy}>
+      {!showingChristmas && <div className={styles.copy}>
         <p className={styles.eyebrow}>{content.heroEyebrow}</p>
         <h1 className={styles.title}>{showingPhotos ? "A delicadeza de ser criança." : content.heroTitle}</h1>
         <p className={styles.description}>{showingPhotos ? "Bordados, cores suaves e sorrisos que vestem a infância." : content.heroDescription}</p>
         <a href={content.heroCtaHref} className={styles.cta}>{showingPhotos ? "Conheça a coleção" : content.heroCta} <span aria-hidden="true">→</span></a>
-      </div>
+      </div>}
       <div className={styles.controls}>
         <div className={styles.arrows}>
-          <button type="button" onClick={() => navigate(-1)} aria-label="Foto anterior">←</button>
-          <button type="button" onClick={() => navigate(1)} aria-label="Próxima foto">→</button>
+          <button type="button" onClick={() => navigate(-1)} aria-label="Slide anterior">←</button>
+          <button type="button" onClick={() => navigate(1)} aria-label="Próximo slide">→</button>
           {motionAllowed && <button type="button" onClick={() => setPaused((value) => !value)} aria-label={paused ? "Retomar apresentação" : "Pausar apresentação"} aria-pressed={paused}>{paused ? "▶" : "Ⅱ"}</button>}
         </div>
-        <span className={styles.counter} aria-live={paused || !motionAllowed ? "polite" : "off"}>{showingPhotos ? `${String(currentPortrait + 1).padStart(2, "0")} / ${String(heroPortraits.length).padStart(2, "0")}` : "Filme da coleção"}</span>
+        <span className={styles.counter} aria-live={paused || !motionAllowed ? "polite" : "off"}>{showingChristmas ? "Natal na Valutin" : showingFilm ? "Filme da coleção" : `${String(currentPortrait + 1).padStart(2, "0")} / ${String(heroPortraits.length).padStart(2, "0")}`}</span>
       </div>
     </section>
   );

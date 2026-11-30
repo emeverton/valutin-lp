@@ -3,7 +3,7 @@ import products from "../lib/catalog.json";
 import type { seasonalCampaign } from "../lib/seasonal";
 
 export default function SeasonalCollection({ campaign }: { campaign: ReturnType<typeof seasonalCampaign> }) {
-  const handles = "productHandles" in campaign ? campaign.productHandles : [products[0].handle, products[3].handle, products[6].handle];
+  const handles = (campaign as { productHandles?: readonly string[] }).productHandles ?? [products[0].handle, products[3].handle, products[6].handle];
   const featured = handles.map(handle => products.find(product => product.handle === handle)).filter((product): product is (typeof products)[number] => Boolean(product));
   const babyLooks = featured.filter(product => product.category === "bebe");
   const childLooks = featured.filter(product => product.category === "crianca");

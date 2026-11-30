@@ -15,20 +15,23 @@ const portraitDuration = 5000;
 
 export default function SpringSummerHero({ content }: { content: PageContent }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const christmasVideoRef = useRef<HTMLVideoElement>(null);
   const [motionAllowed, setMotionAllowed] = useState(false);
   const [desktop, setDesktop] = useState(false);
   const [christmasVideoFailed, setChristmasVideoFailed] = useState(false);
   const [christmasVideoEnded, setChristmasVideoEnded] = useState(false);
+  const [fadingChristmas, setFadingChristmas] = useState(false);
   const [playingVideo, setPlayingVideo] = useState<"christmas" | "film" | null>(null);
   const [slide, setSlide] = useState(0);
   const [paused, setPaused] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
-  const firstPortrait = content.heroVideo ? 2 : 1;
+  const hasFilm = Boolean(content.heroVideo);
+  const firstPortrait = hasFilm ? 2 : 1;
   const slideCount = firstPortrait + heroPortraits.length;
   const showingChristmas = slide === 0;
   const showingChristmasVideo = showingChristmas && desktop && motionAllowed && !christmasVideoFailed;
   const holdingChristmasFrame = showingChristmasVideo && christmasVideoEnded;
-  const showingFilm = slide === 1 && Boolean(content.heroVideo);
+  const showingFilm = slide === 1 && hasFilm;
   const showingPhotos = slide >= firstPortrait;
   const currentPortrait = slide - firstPortrait;
 
@@ -40,6 +43,7 @@ export default function SpringSummerHero({ content }: { content: PageContent }) 
       if (preference.matches) {
         setPlayingVideo(null);
         setChristmasVideoEnded(false);
+        setFadingChristmas(false);
       }
     };
     const syncViewport = () => {
@@ -47,6 +51,7 @@ export default function SpringSummerHero({ content }: { content: PageContent }) 
       if (!desktopViewport.matches) {
         setPlayingVideo((current) => current === "christmas" ? null : current);
         setChristmasVideoEnded(false);
+        setFadingChristmas(false);
       }
     };
     const syncVisibility = () => setPageVisible(!document.hidden);
@@ -64,7 +69,7 @@ export default function SpringSummerHero({ content }: { content: PageContent }) 
   }, []);
 
   useEffect(() => {
-    const element = videoRef.current;
+    const element = showingChristmasVideo ? christmasVideoRef.current : videoRef.current;
     if ((!showingFilm && !showingChristmasVideo) || !element || !motionAllowed || holdingChristmasFrame) return;
     if (paused || !pageVisible) { element.pause(); return; }
     let cancelled = false;
@@ -83,15 +88,17 @@ export default function SpringSummerHero({ content }: { content: PageContent }) 
       if (holdingChristmasFrame) {
         setChristmasVideoEnded(false);
         setPlayingVideo(null);
+        setFadingChristmas(hasFilm);
       }
       setSlide((slide + 1) % slideCount);
     }, duration);
     return () => window.clearTimeout(timer);
-  }, [slide, slideCount, showingChristmas, showingChristmasVideo, holdingChristmasFrame, showingFilm, paused, motionAllowed, pageVisible]);
+  }, [slide, slideCount, hasFilm, showingChristmas, showingChristmasVideo, holdingChristmasFrame, showingFilm, paused, motionAllowed, pageVisible]);
 
   function navigate(direction: number) {
     setPlayingVideo(null);
     setChristmasVideoEnded(false);
+    setFadingChristmas(false);
     setSlide((current) => (current + direction + slideCount) % slideCount);
   }
 
@@ -102,18 +109,22 @@ export default function SpringSummerHero({ content }: { content: PageContent }) 
 
   return (
     <section aria-label="Destaques do catálogo Valutin" aria-roledescription="carrossel" className={`${styles.hero} ${showingChristmas ? styles.christmasActive : ""} ${showingPhotos ? styles.photosActive : ""}`}>
-      {showingChristmas && (
-        <div className={styles.christmas}>
+      {(showingChristmas || fadingChristmas) && (
+        <div
+          className={`${styles.christmas} ${fadingChristmas ? styles.christmasLeaving : ""}`}
+          aria-hidden={fadingChristmas}
+          onAnimationEnd={() => setFadingChristmas(false)}
+        >
           <h1 className="sr-only">O Natal chegou na Valutin</h1>
           <picture className={styles.christmasPicture}>
             <source media="(min-width: 768px)" srcSet="/media/valutin-natal-desktop.jpg" />
             <Image src={christmasBanner} alt="Ilustração de Papai Noel com crianças e presentes da Valutin" fill unoptimized loading="eager" fetchPriority="high" sizes="100vw" className={styles.christmasImage} />
           </picture>
-          {showingChristmasVideo && (
-            <video ref={videoRef} src={christmasVideo} muted playsInline preload="auto" aria-hidden="true"
+          {(showingChristmasVideo || fadingChristmas) && (
+            <video ref={christmasVideoRef} src={christmasVideo} muted playsInline preload="auto" aria-hidden="true"
               onPlaying={() => setPlayingVideo("christmas")} onEnded={() => setChristmasVideoEnded(true)}
               onError={() => setChristmasVideoFailed(true)}
-              className={`${styles.christmasVideo} ${playingVideo === "christmas" ? "opacity-100" : "opacity-0"}`} />
+              className={`${styles.christmasVideo} ${playingVideo === "christmas" || fadingChristmas ? "opacity-100" : "opacity-0"}`} />
           )}
         </div>
       )}

@@ -1,5 +1,9 @@
 .hero { position: relative; width: 100%; height: clamp(560px, 72vh, 720px); overflow: hidden; background: #eef0f0; }
 .christmas { position: absolute; z-index: 2; inset: 0; background: radial-gradient(ellipse at center, #fbefdf, #eed6bc); }
+.christmasLeaving { z-index: 4; pointer-events: none; animation: christmasFadeOut .75s ease-in-out forwards; }
+@keyframes christmasFadeOut {
+  to { opacity: 0; }
+}
 .christmasPicture { position: absolute; inset: 0; }
 .christmasImage { object-fit: contain; padding-bottom: 68px; }
 .christmasVideo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: opacity .3s ease; }
@@ -68,5 +72,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .christmasLeaving { animation: none; opacity: 0; }
   .hero *, .hero::after { transition: none !important; }
 }

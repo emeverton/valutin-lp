@@ -1,5 +1,6 @@
 .hero { position: relative; width: 100%; height: clamp(560px, 72vh, 720px); overflow: hidden; background: #eef0f0; }
 .christmas { position: absolute; z-index: 2; inset: 0; background: radial-gradient(ellipse at center, #fbefdf, #eed6bc); }
+.christmasPicture { position: absolute; inset: 0; }
 .christmasImage { object-fit: contain; padding-bottom: 68px; }
 .intro { position: absolute; inset: 0; transition: opacity .8s ease; }
 .photosActive .intro { opacity: 0; pointer-events: none; }
@@ -43,6 +44,21 @@
   .controls, .photosActive .controls { left: 6%; bottom: 20px; max-width: none; gap: 18px; color: #fff; }
 }
 .christmasActive .controls { left: 50%; bottom: 16px; width: max-content; max-width: calc(100% - 24px); transform: translateX(-50%); color: #742720; }
+@media (min-width: 768px) {
+  .christmas { container: christmas / size; }
+  .christmasImage { object-fit: cover; padding-bottom: 0; }
+}
+@container christmas (aspect-ratio > 8 / 3) {
+  .christmasPicture {
+    background: url("/media/valutin-natal-desktop.jpg") center / cover no-repeat;
+  }
+  .christmasImage {
+    max-width: 250cqh;
+    margin-inline: auto;
+    object-fit: contain;
+    mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .hero *, .hero::after { transition: none !important; }
 }

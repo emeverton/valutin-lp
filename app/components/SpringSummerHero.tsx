@@ -74,7 +74,10 @@ export default function SpringSummerHero({ content }: { content: PageContent }) 
       {showingChristmas && (
         <div className={styles.christmas}>
           <h1 className="sr-only">O Natal chegou na Valutin</h1>
-          <Image src={christmasBanner} alt="Ilustração de Papai Noel com crianças e presentes da Valutin" fill priority unoptimized sizes="(max-width: 767px) 100vw, 530px" className={styles.christmasImage} />
+          <picture className={styles.christmasPicture}>
+            <source media="(min-width: 768px)" srcSet="/media/valutin-natal-desktop.jpg" />
+            <Image src={christmasBanner} alt="Ilustração de Papai Noel com crianças e presentes da Valutin" fill unoptimized loading="eager" fetchPriority="high" sizes="100vw" className={styles.christmasImage} />
+          </picture>
         </div>
       )}
       <div className={styles.intro} aria-hidden={!showingFilm}>

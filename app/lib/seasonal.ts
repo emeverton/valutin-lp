@@ -30,11 +30,10 @@ export function seasonalCampaign(date = new Date()) {
           slug:'polo-branca-bermuda-marinho',
           title:'Polo branca e bermuda marinho',
           image:'/media/natal-look-polo-branca-bermuda-marinho.png',
-          pieces:[{handle:'polo-algodao-pima-pf045ct-branca',label:'Ver polo branca'}],
-          consultation:{
-            label:'Consultar bermuda marinho',
-            text:'Olá! Gostaria de consultar a bermuda marinho do look de Natal com polo branca.',
-          },
+          pieces:[
+            {handle:'polo-algodao-pima-pf045ct-branca',label:'Ver polo branca'},
+            {handle:'bermuda-marinho-bolsos-frontais',label:'Ver bermuda marinho'},
+          ],
         },
       ],
       productHandles:['macacao-tricoline','conjunto-camisa-shorts-verde','macacao-bordado-elefante','vestido-bordado-creme','vestido-bordado-verde','vestido-bordado-listrado-azul','vestido-linho-pregas-vermelho-ange012ct','vestido-linho-pregas-verde-ange012ct'],

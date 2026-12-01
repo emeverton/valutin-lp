@@ -4,7 +4,6 @@ import type { CatalogItem } from "../lib/catalog-individual";
 import { productHref } from "../lib/catalog-navigation";
 import { getCatalogProducts } from "../lib/editor/catalog-store";
 import type { seasonalCampaign } from "../lib/seasonal";
-import WhatsAppCta from "./WhatsAppCta";
 
 export default async function SeasonalCollection({ campaign }: { campaign: ReturnType<typeof seasonalCampaign> }) {
   const handles = campaign.productHandles ?? [products[0].handle, products[3].handle, products[6].handle];
@@ -53,7 +52,6 @@ export default async function SeasonalCollection({ campaign }: { campaign: Retur
               <h4 className="font-playfair text-xl leading-snug text-ink sm:text-2xl">{outfit.title}</h4>
               <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 font-poppins text-xs text-brand-strong">
                 {outfit.pieces.map(piece => <a key={piece.handle} href={productHref(piece.handle, "crianca")} className="underline underline-offset-4">{piece.label}</a>)}
-                {outfit.consultation && <WhatsAppCta src={`natal-${outfit.slug}`} text={outfit.consultation.text} ariaLabel={outfit.consultation.label} className="underline underline-offset-4">{outfit.consultation.label}</WhatsAppCta>}
               </div>
             </div>
           </article>)}

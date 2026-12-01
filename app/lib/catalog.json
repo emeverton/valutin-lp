@@ -5327,5 +5327,18 @@
       "/catalog/vestido-casinha-abelha-azul-vlt-nad004bb-frente.png",
       "/catalog/vestido-casinha-abelha-azul-vlt-nad004bb-costas.png"
     ]
+  },
+  {
+    "title": "Bermuda com Bolsos Frontais — Azul-Marinho",
+    "handle": "bermuda-marinho-bolsos-frontais",
+    "category": "crianca",
+    "catalogCategory": "saias-shorts-e-bermudas",
+    "description": "Bermuda infantil azul-marinho com cós elástico e bolsos frontais. A foto mostra a bermuda combinada com uma polo branca, cadastrada separadamente. Consulte preço, tamanhos e disponibilidade com nossa equipe.",
+    "reference": null,
+    "price": null,
+    "sizes": ["Sob consulta"],
+    "images": ["/media/natal-look-polo-branca-bermuda-marinho.png"],
+    "imageLabels": ["Bermuda azul-marinho com bolsos frontais combinada com polo branca"],
+    "displayImages": ["/media/natal-look-polo-branca-bermuda-marinho.png"]
   }
 ]

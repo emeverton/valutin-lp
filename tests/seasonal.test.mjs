@@ -24,10 +24,14 @@ test('Christmas includes both requested children’s outfits with their supplied
   'polo-branca-bermuda-marinho',
  ]);
  for(const outfit of christmas.childOutfits)assert.ok(existsSync(new URL(`../public${outfit.image}`,import.meta.url)),outfit.image);
+ assert.deepEqual(Array.from(christmas.childOutfits[1].pieces,piece=>piece.handle),[
+  'polo-algodao-pima-pf045ct-branca',
+  'bermuda-marinho-bolsos-frontais',
+ ]);
 });
 test('all catalog photos exist and every product has price data or an explicit consultation state',()=>{
  const products=JSON.parse(readFileSync(new URL('../app/lib/catalog.json',import.meta.url),'utf8'));
- assert.equal(products.length,206);assert.equal(new Set(products.map(p=>p.handle)).size,206);
+ assert.equal(products.length,207);assert.equal(new Set(products.map(p=>p.handle)).size,207);
  for(const p of products){
   assert.ok(p.price === null || p.price>0);assert.ok(p.sizes.length);
   assert.equal(p.images.length,p.imageLabels.length,`${p.handle}: labels`);

@@ -17,6 +17,16 @@ const nav = compile('app/lib/catalog-navigation.ts');
 const { catalogProducts: products } = compile('app/lib/catalog-individual.ts', { './catalog.json': JSON.parse(read('app/lib/catalog.json')) });
 const plain = value => JSON.parse(JSON.stringify(value));
 
+test('navy shorts from the Christmas polo outfit are listed for boys with details on request', () => {
+  const product = products.find(item => item.handle === 'bermuda-marinho-bolsos-frontais');
+  assert.ok(product);
+  assert.equal(nav.matchesCatalogCategory(product, 'crianca-meninos-shorts'), true);
+  assert.equal(nav.matchesCatalogCategory(product, 'bebe'), false);
+  assert.equal(product.price, null);
+  assert.equal(product.reference, null);
+  assert.deepEqual(plain(product.sizes), ['Sob consulta']);
+});
+
 test('blue jeans shirt uses only the requested name and 4A to 12A in boys shirts', () => {
   const product = products.find(item => item.handle === 'camisa-jeans-azul-dame008ct');
   assert.ok(product);

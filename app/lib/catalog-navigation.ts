@@ -238,6 +238,7 @@ const childrenAssignments: Record<string, ChildrenAssignment> = {
   "regata-branca-babados": { type: "camisetas", audiences: ["meninas"] },
   "bermuda-linho": { type: "shorts", audiences: ["meninos"] },
   "bermuda-moletom": { type: "shorts", audiences: ["meninos"] },
+  "bermuda-marinho-bolsos-frontais": { type: "shorts", audiences: ["meninos"] },
   "conjunto-laise": { type: "conjuntos", audiences: ["meninas"] },
   "saia-algodao": { type: "shorts", audiences: ["meninas"] },
   "short-saia-jeans-maniaj003ct": { type: "shorts", audiences: ["meninas"] },

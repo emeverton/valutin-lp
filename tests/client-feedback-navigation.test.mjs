@@ -26,3 +26,13 @@ test('public institutional labels no longer use Maison', () => {
   assert.doesNotMatch(source('app/sobre-a-valutin/page.tsx'), /Maison/);
   assert.doesNotMatch(source('app/components/Footer.tsx'), /Maison/);
 });
+
+test('the Christmas homepage shows the entry carousel before the curated collection', () => {
+  assert.match(source('app/page.tsx'), /redirect\("\/catalogo\/natal-2026"\)/);
+  const page = source('app/catalogo/natal-2026/page.tsx');
+  assert.match(page, /<SpringSummerHero\b[^>]*christmasFirst[^>]*\/>\s*<div id="destaques"[^>]*>\s*<SeasonalCollection\b/);
+  for (const file of ['valutin-natal.jpg', 'valutin-natal-desktop.jpg', 'valutin-natal-vinheta.mp4']) {
+    const media = readFileSync(new URL(`../public/media/${file}`, import.meta.url));
+    assert.ok(media.length > 0, file);
+  }
+});

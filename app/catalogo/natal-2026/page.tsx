@@ -4,6 +4,8 @@ import Footer from "../../components/Footer";
 import GtmSnippet from "../../components/GtmSnippet";
 import Header from "../../components/Header";
 import SeasonalCollection from "../../components/SeasonalCollection";
+import SpringSummerHero from "../../components/SpringSummerHero";
+import { getPublishedContent } from "../../lib/editor/store";
 import { seasonalCampaign } from "../../lib/seasonal";
 
 export const dynamic = "force-dynamic";
@@ -25,14 +27,19 @@ export const metadata: Metadata = {
   },
 };
 
-export default function NatalValutinPage() {
+export default async function NatalValutinPage() {
+  const content = await getPublishedContent();
+
   return <>
     <a href="#main-content" className="skip-link">Pular para o conteúdo</a>
     <GtmSnippet />
     <AnnouncementBar />
     <Header />
     <main id="main-content" tabIndex={-1} className="bg-white pt-[100px] lg:pt-[142px]">
-      <SeasonalCollection campaign={seasonalCampaign(new Date("2026-12-01T12:00:00-03:00"))} />
+      <SpringSummerHero content={{ ...content, heroCtaHref: "#destaques" }} christmasFirst />
+      <div id="destaques" className="scroll-mt-36">
+        <SeasonalCollection campaign={seasonalCampaign(new Date("2026-12-01T12:00:00-03:00"))} />
+      </div>
     </main>
     <Footer />
   </>;

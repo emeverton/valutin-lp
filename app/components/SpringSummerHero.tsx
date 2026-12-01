@@ -9,6 +9,7 @@ import styles from "./SpringSummerHero.module.css";
 const poster = "/media/valutin-spring-summer-carousel-poster.jpg";
 const christmasBanner = "/media/valutin-natal.jpg";
 const christmasVideo = "/media/valutin-natal-vinheta.mp4";
+const christmasMobileVideo = "/media/valutin-natal-vinheta-mobile.mp4";
 const christmasDuration = 9000;
 const christmasFrameDuration = 2000;
 const portraitDuration = 5000;
@@ -30,7 +31,8 @@ export default function SpringSummerHero({ content, christmasFirst = false }: { 
   const firstPortrait = filmSlide + (hasFilm ? 1 : 0);
   const slideCount = firstPortrait + heroPortraits.length;
   const showingChristmas = christmasFirst && slide === 0;
-  const showingChristmasVideo = showingChristmas && desktop && motionAllowed && !christmasVideoFailed;
+  const christmasVideoSource = desktop ? christmasVideo : christmasMobileVideo;
+  const showingChristmasVideo = showingChristmas && motionAllowed && !christmasVideoFailed;
   const holdingChristmasFrame = showingChristmasVideo && christmasVideoEnded;
   const showingFilm = slide === filmSlide && hasFilm;
   const showingPhotos = slide >= firstPortrait;
@@ -50,11 +52,9 @@ export default function SpringSummerHero({ content, christmasFirst = false }: { 
     };
     const syncViewport = () => {
       setDesktop(desktopViewport.matches);
-      if (!desktopViewport.matches) {
-        setPlayingVideo((current) => current === "christmas" ? null : current);
-        setChristmasVideoEnded(false);
-        setFadingChristmas(false);
-      }
+      setPlayingVideo((current) => current === "christmas" ? null : current);
+      setChristmasVideoFailed(false);
+      setChristmasVideoEnded(false);
     };
     const syncVisibility = () => setPageVisible(!document.hidden);
     syncMotion();
@@ -81,7 +81,7 @@ export default function SpringSummerHero({ content, christmasFirst = false }: { 
       else setSlide(firstPortrait);
     });
     return () => { cancelled = true; };
-  }, [firstPortrait, holdingChristmasFrame, motionAllowed, paused, pageVisible, showingChristmasVideo, showingFilm]);
+  }, [christmasVideoSource, firstPortrait, holdingChristmasFrame, motionAllowed, paused, pageVisible, showingChristmasVideo, showingFilm]);
 
   useEffect(() => {
     if ((showingChristmasVideo && !holdingChristmasFrame) || showingFilm || paused || !motionAllowed || !pageVisible) return;
@@ -127,7 +127,7 @@ export default function SpringSummerHero({ content, christmasFirst = false }: { 
             <Image src={christmasBanner} alt="Ilustração de Papai Noel com crianças e presentes da Valutin" fill unoptimized loading="eager" fetchPriority="high" sizes="100vw" className={styles.christmasImage} />
           </picture>
           {(showingChristmasVideo || fadingChristmas) && (
-            <video ref={christmasVideoRef} src={christmasVideo} muted playsInline preload="auto" aria-hidden="true"
+            <video ref={christmasVideoRef} src={christmasVideoSource} muted playsInline preload="auto" aria-hidden="true"
               onPlaying={() => setPlayingVideo("christmas")} onEnded={() => setChristmasVideoEnded(true)}
               onError={() => setChristmasVideoFailed(true)}
               className={`${styles.christmasVideo} ${playingVideo === "christmas" || fadingChristmas ? "opacity-100" : "opacity-0"}`} />

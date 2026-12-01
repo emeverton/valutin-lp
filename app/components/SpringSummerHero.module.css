@@ -34,6 +34,7 @@
 .hero a:focus-visible, .hero button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 @media (max-width: 767px) {
   .hero { height: clamp(600px, 84svh, 820px); }
+  .christmasVideo { object-fit: contain; padding-bottom: 68px; }
   .copy { left: 6%; width: 88%; }
   .title { font-size: clamp(2.5rem, 10vw, 3.6rem); }
   .portraits { inset: 0; }

@@ -7,7 +7,38 @@ export function seasonalCampaign(date = new Date()) {
     if((month===9&&day>=20)||(month===10&&day<=12))return {label:'DIA DAS CRIANÇAS',title:'Um presente para viver a infância.',body:'Escolha com carinho: peças para brincar, passear e celebrar. Nossa equipe ajuda com o tamanho e a combinação para presentear.'};
     if(month===10)return {label:'PRIMAVERA · OCASIÕES ESPECIAIS',title:'Para os encontros que viram lembrança.',body:'Do passeio em família às celebrações, encontre uma composição especial e consulte tamanhos com nossa equipe.'};
     if(month===11)return {label:'CURADORIA DE FIM DE ANO',title:'Os primeiros detalhes de uma celebração.',body:'Inspire-se para os encontros de fim de ano e comece a escolher os presentes de Natal. Consulte as opções disponíveis com nossa equipe.'};
-    if(month===12&&day<=25)return {label:'NATAL VALUTIN',title:'O carinho também está no que vestimos.',body:'Para presentear e compartilhar a ceia em família. Consulte tamanhos, disponibilidade e prazos de atendimento antes de combinar sua compra.',productHandles:['macacao-tricoline','conjunto-camisa-shorts-verde','macacao-bordado-elefante','vestido-bordado-creme','vestido-bordado-verde','vestido-bordado-listrado-azul','vestido-linho-pregas-vermelho-ange012ct','vestido-linho-pregas-verde-ange012ct']};
+    if(month===12&&day<=25)return {
+      label:'NATAL VALUTIN',
+      title:'O carinho também está no que vestimos.',
+      body:'Para presentear e compartilhar a ceia em família. Consulte tamanhos, disponibilidade e prazos de atendimento antes de combinar sua compra.',
+      babyProductHandles:[
+        'jardineira-cargo-listras-azuis-pv26-27ge009bb',
+        'shorts-algodao-rosa',
+        'vestido-casinha-abelha-azul-vlt-nad004bb',
+      ],
+      childOutfits:[
+        {
+          slug:'camisa-bege-bermuda-verde',
+          title:'Camisa bege e bermuda verde',
+          image:'/media/natal-look-camisa-bege-bermuda-verde.png',
+          pieces:[
+            {handle:'camisa-linho',label:'Ver camisa bege'},
+            {handle:'bermuda-linho-verde',label:'Ver bermuda verde'},
+          ],
+        },
+        {
+          slug:'polo-branca-bermuda-marinho',
+          title:'Polo branca e bermuda marinho',
+          image:'/media/natal-look-polo-branca-bermuda-marinho.png',
+          pieces:[{handle:'polo-algodao-pima-pf045ct-branca',label:'Ver polo branca'}],
+          consultation:{
+            label:'Consultar bermuda marinho',
+            text:'Olá! Gostaria de consultar a bermuda marinho do look de Natal com polo branca.',
+          },
+        },
+      ],
+      productHandles:['macacao-tricoline','conjunto-camisa-shorts-verde','macacao-bordado-elefante','vestido-bordado-creme','vestido-bordado-verde','vestido-bordado-listrado-azul','vestido-linho-pregas-vermelho-ange012ct','vestido-linho-pregas-verde-ange012ct'],
+    };
     if(month===12)return {label:'BOAS FESTAS',title:'Novas lembranças para vestir.',body:'A família Valutin deseja boas festas. Encontre inspirações para os próximos encontros e consulte nosso atendimento.'};
   }
   return {label:'CURADORIA VALUTIN',title:'Uma elegância que pertence à infância.',body:'Peças para bebês e crianças, encontros em família e presentes escolhidos com cuidado. Consulte as opções com nossa equipe.'};

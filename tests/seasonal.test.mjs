@@ -9,6 +9,22 @@ vm.runInNewContext(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleK
 test('calendar switches in Sao Paulo through December and returns evergreen in 2027',()=>{
  for(const [date,label] of [['2026-09-20T02:59:59Z','PRIMAVERA VALUTIN'],['2026-09-20T03:00:00Z','DIA DAS CRIANÇAS'],['2026-10-12T12:00:00Z','DIA DAS CRIANÇAS'],['2026-10-13T03:00:00Z','PRIMAVERA · OCASIÕES ESPECIAIS'],['2026-11-01T03:00:00Z','CURADORIA DE FIM DE ANO'],['2026-12-01T03:00:00Z','NATAL VALUTIN'],['2026-12-26T03:00:00Z','BOAS FESTAS'],['2027-01-01T03:00:00Z','CURADORIA VALUTIN']])assert.equal(exp.seasonalCampaign(new Date(date)).label,label,date);
 });
+test('Christmas highlights the requested blue overalls, pink shorts and blue dress for babies',()=>{
+ const christmas=exp.seasonalCampaign(new Date('2026-12-01T12:00:00-03:00'));
+ assert.deepEqual(Array.from(christmas.babyProductHandles),[
+  'jardineira-cargo-listras-azuis-pv26-27ge009bb',
+  'shorts-algodao-rosa',
+  'vestido-casinha-abelha-azul-vlt-nad004bb',
+ ]);
+});
+test('Christmas includes both requested children’s outfits with their supplied photos',()=>{
+ const christmas=exp.seasonalCampaign(new Date('2026-12-01T12:00:00-03:00'));
+ assert.deepEqual(Array.from(christmas.childOutfits,outfit=>outfit.slug),[
+  'camisa-bege-bermuda-verde',
+  'polo-branca-bermuda-marinho',
+ ]);
+ for(const outfit of christmas.childOutfits)assert.ok(existsSync(new URL(`../public${outfit.image}`,import.meta.url)),outfit.image);
+});
 test('all catalog photos exist and every product has price data or an explicit consultation state',()=>{
  const products=JSON.parse(readFileSync(new URL('../app/lib/catalog.json',import.meta.url),'utf8'));
  assert.equal(products.length,206);assert.equal(new Set(products.map(p=>p.handle)).size,206);

@@ -5340,5 +5340,27 @@
     "images": ["/media/natal-look-polo-branca-bermuda-marinho.png"],
     "imageLabels": ["Bermuda azul-marinho com bolsos frontais combinada com polo branca"],
     "displayImages": ["/media/natal-look-polo-branca-bermuda-marinho.png"]
+  },
+  {
+    "title": "Pijama de Pima com Short e Ursinho — Azul",
+    "handle": "pijama-pima-short-ursinho-azul-vlt-pf036ct",
+    "category": "bebe",
+    "catalogCategory": "pijamas-meninos",
+    "description": "Pijama de algodão pima com camiseta clara de manga curta, ursinho bordado e botões de pressão no ombro. O short azul-claro tem cós elástico e bolsos laterais.",
+    "reference": "VLT PF036CT",
+    "price": 318,
+    "sizes": ["2A", "4A"],
+    "images": [
+      "/catalog-pijamas/pijama-pima-short-ursinho-azul-vlt-pf036ct.png",
+      "/catalog-pijamas/pijama-pima-short-ursinho-azul-vlt-pf036ct-detalhe.png"
+    ],
+    "imageLabels": [
+      "Camiseta com ursinho bordado e short azul-claro",
+      "Detalhe do ursinho bordado, dos botões de pressão e da etiqueta Valutin"
+    ],
+    "displayImages": [
+      "/catalog-pijamas/pijama-pima-short-ursinho-azul-vlt-pf036ct.png",
+      "/catalog-pijamas/pijama-pima-short-ursinho-azul-vlt-pf036ct-detalhe.png"
+    ]
   }
 ]

@@ -16,6 +16,19 @@ function compile(path, modules = {}) {
 }
 const navigation = compile('app/lib/catalog-navigation.ts');
 
+test('PF036CT is available exclusively in boys baby pajamas in sizes 2A and 4A', () => {
+  const source = JSON.parse(read('app/lib/catalog.json'));
+  const { catalogProducts } = compile('app/lib/catalog-individual.ts', { './catalog.json': { default: source } });
+  const product = catalogProducts.find(item => item.reference === 'VLT PF036CT');
+  assert.ok(product);
+  assert.equal(product.price, 318);
+  assert.equal(navigation.matchesCatalogCategory(product, 'bebe-meninos-pijama'), true);
+  for (const slug of ['bebe-meninas-pijama', 'crianca-meninos-pijama', 'pijamas-meninos']) {
+    assert.equal(navigation.matchesCatalogCategory(product, slug), false, slug);
+  }
+  assert.deepEqual(Array.from(navigation.productForCategory(product, 'bebe-meninos-pijama').sizes), ['2A', '4A']);
+});
+
 test('MAR034CT prints are available in boys baby and children pajamas with scoped sizes', () => {
   const products = JSON.parse(read('app/lib/catalog.json')).filter(product =>
     product.reference === 'VLT MAR034CT' && product.handle !== 'pijama-short-elefantinho-vlt-maro34ct');

@@ -17,6 +17,7 @@ test('Christmas navigation follows the campaign dates in São Paulo',()=>{
 test('Christmas highlights the requested blue overalls, pink shorts and blue dress for babies',()=>{
  const christmas=exp.seasonalCampaign(new Date('2026-12-01T12:00:00-03:00'));
  assert.deepEqual(Array.from(christmas.babyProductHandles),[
+  'vestido-maternelli-vermelho-vlt-josi002ct',
   'jardineira-cargo-listras-azuis-pv26-27ge009bb',
   'shorts-algodao-rosa',
   'vestido-casinha-abelha-azul-vlt-nad004bb',
@@ -36,7 +37,7 @@ test('Christmas includes both requested children’s outfits with their supplied
 });
 test('all catalog photos exist and every product has price data or an explicit consultation state',()=>{
  const products=JSON.parse(readFileSync(new URL('../app/lib/catalog.json',import.meta.url),'utf8'));
- assert.equal(products.length,208);assert.equal(new Set(products.map(p=>p.handle)).size,208);
+ assert.equal(products.length,209);assert.equal(new Set(products.map(p=>p.handle)).size,209);
  for(const p of products){
   assert.ok(p.price === null || p.price>0);assert.ok(p.sizes.length);
   assert.equal(p.images.length,p.imageLabels.length,`${p.handle}: labels`);

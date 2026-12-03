@@ -37,7 +37,7 @@ test('baby dress category includes every baby dress and excludes other departmen
   const dresses = products.filter(product => navigation.matchesCatalogCategory(product, 'vestidos-bebe'));
   assert.deepEqual(dresses.map(product => product.handle).sort(), [
     'vestido-algodao-bordado', 'vestido-bebe-bordado-azul-kds005ct', 'vestido-bebe-listrado-laranja-ange007bb', 'vestido-bordado-azul-claro', 'vestido-bordado-creme', 'vestido-bordado-listrado-azul', 'vestido-bordado-mao-floral-azul-vlt-nad014bb', 'vestido-bordado-mao-xadrez-azul-vlt-nad014bb', 'vestido-bordado-rosa', 'vestido-bordado-verde', 'vestido-branco-casinha-abelha-vlt-josi004ct', 'vestido-casinha-abelha-azul-vlt-nad004bb', 'vestido-casinha-abelha-lilas-vlt-nad004bb', 'vestido-linho-bordado-mao-azul-vlt-nad009bb', 'vestido-linho-bordado-mao-branco-vlt-nad009bb', 'vestido-linho-bordado-mao-rosa-vlt-nad009bb', 'vestido-linho-bordado-mao-verde-vlt-nad009bb', 'vestido-listrado-laranja-pv26-27ange008ct', 'vestido-malha-estampa-exclusiva-vlt-geni012ct', 'vestido-tricoline-estampa-exclusiva-rosas-azuis',
-    'vestido-malha-floral-vlt-geni015ct',
+    'vestido-malha-floral-vlt-geni015ct', 'vestido-maternelli-vermelho-vlt-josi002ct',
   ].sort());
   for (const product of products) {
     assert.equal(navigation.matchesCatalogCategory(product, 'vestidos-bebe'), (product.category === 'bebe' || product.additionalDepartments?.includes('bebe') === true) && product.catalogCategory === 'vestidos');
@@ -56,6 +56,24 @@ test('embroidered cotton dress belongs to both departments without duplicating i
   assert.equal(dress.price, 429);
   assert.equal(dress.reference, 'PV/27KDS002CT');
   assert.equal(dress.images.length, 2);
+});
+
+test('red Maternelli has one record across baby and child dress categories with scoped sizes', () => {
+  const products = JSON.parse(read('app/lib/catalog.json'));
+  const dresses = products.filter(product => product.reference === 'VLT JOSI002CT');
+  assert.equal(dresses.length, 1);
+  const [dress] = dresses;
+  assert.equal(dress.price, 538);
+  assert.deepEqual(dress.sizes, ['12M', '18M', '2A', '4A', '6A']);
+  for (const [slug, sizes] of [
+    ['bebe-meninas-vestido', ['12M', '18M', '2A']],
+    ['crianca-meninas-vestido', ['2A', '4A', '6A']],
+  ]) {
+    assert.equal(navigation.matchesCatalogCategory(dress, slug), true, slug);
+    assert.deepEqual(Array.from(navigation.productForCategory(dress, slug).sizes), sizes);
+  }
+  assert.match(dress.displayImages[0], /-frente\.png$/);
+  assert.match(dress.displayImages[1], /-costas\.png$/);
 });
 
 test('baby navigation and product breadcrumbs lead to the scoped category', () => {

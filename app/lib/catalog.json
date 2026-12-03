@@ -5362,5 +5362,23 @@
       "/catalog-pijamas/pijama-pima-short-ursinho-azul-vlt-pf036ct.png",
       "/catalog-pijamas/pijama-pima-short-ursinho-azul-vlt-pf036ct-detalhe.png"
     ]
+  },
+  {
+    "title": "Vestido Maternelli — Vermelho",
+    "handle": "vestido-maternelli-vermelho-vlt-josi002ct",
+    "category": "crianca",
+    "additionalDepartments": ["bebe"],
+    "catalogCategory": "vestidos",
+    "description": "Vestido vermelho com gola branca arredondada, mangas bufantes e bordado floral sobre casinha de abelha. Nas costas, tem fechamento por botões e faixa para amarrar em laço.",
+    "reference": "VLT JOSI002CT",
+    "price": 538,
+    "sizes": ["12M", "18M", "2A", "4A", "6A"],
+    "sizesByDepartment": {
+      "bebe": ["12M", "18M", "2A"],
+      "crianca": ["2A", "4A", "6A"]
+    },
+    "images": ["/catalog/vestido-maternelli-vermelho-vlt-josi002ct-frente.png", "/catalog/vestido-maternelli-vermelho-vlt-josi002ct-costas.png"],
+    "imageLabels": ["Frente com gola branca e bordado floral", "Costas com botões e laço na cintura"],
+    "displayImages": ["/catalog/vestido-maternelli-vermelho-vlt-josi002ct-frente.png", "/catalog/vestido-maternelli-vermelho-vlt-josi002ct-costas.png"]
   }
 ]

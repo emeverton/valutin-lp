@@ -6,7 +6,7 @@ import CompositionPrices from "./CompositionPrices";
 import { useCatalogProducts } from "./CatalogMediaProvider";
 import { selectionCategories, selectionSections, catalogSubcategories, categoryHref, departmentCategories, matchesCatalogCategory, productForCategory, productCategories, productHref } from "../lib/catalog-navigation";
 import { catalogImageClass } from "../lib/catalog-image";
-import { springSummerSourceHandles } from "../lib/seasonal";
+import { featuredDressHandle, springSummerSourceHandles } from "../lib/seasonal";
 import SpringSummerSecondFold from "./SpringSummerSecondFold";
 import SpringSummerEditorial from "./SpringSummerEditorial";
 import SpringSummerProductShelf from "./SpringSummerProductShelf";
@@ -15,6 +15,7 @@ import MaternityEditorial from "./MaternityEditorial";
 const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 const springSummerSet = new Set<string>(springSummerSourceHandles);
 const featuredHandles = [
+  featuredDressHandle,
   "vestido-de-laise-rosa",
   "macacao-tricoline-listra-sage",
   "conjunto-laise-laranja",
@@ -25,6 +26,7 @@ const featuredHandles = [
   "macacao-fustao-azul",
 ];
 const featuredRank = new Map(featuredHandles.map((handle, index) => [handle, index]));
+const dressCategories = new Set(["vestidos", "vestidos-bebe", "vestidos-crianca", "bebe-meninas-vestido", "crianca-meninas-vestido"]);
 const categories = [["todos", "Todos os produtos"], ...productCategories.map((category) => [category.slug, category.label] as const), ["pijamas", "Pijamas"]] as const;
 const springSummerCategories = new Set(["todos", "vestidos", "macacoes-e-jardineiras", "bodys-e-conjuntos", "camisetas-e-camisas", "saias-shorts-e-bermudas"]);
 type Category = string;
@@ -84,6 +86,9 @@ export default function Catalog({ initialCategory = "todos", heading = "A coleç
     if (sort === "preco-maior") return [...filtered].sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
     if (collection !== "primavera-verao" && category === "todos" && !term && !size) {
       return [...filtered].sort((a, b) => (featuredRank.get(a.handle) ?? Infinity) - (featuredRank.get(b.handle) ?? Infinity));
+    }
+    if (dressCategories.has(category)) {
+      return filtered.sort((a, b) => Number(b.handle === featuredDressHandle) - Number(a.handle === featuredDressHandle));
     }
     return filtered;
   }, [category, collection, products, search, size, sort]);

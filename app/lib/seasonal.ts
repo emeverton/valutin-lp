@@ -1,6 +1,7 @@
 const christmasCampaignLabel = 'NATAL VALUTIN';
 
 export const christmasCollectionHref = '/catalogo/natal-2026';
+export const featuredDressHandle = 'vestido-maternelli-vermelho-vlt-josi002ct';
 
 export function isChristmasCampaignActive(date = new Date()) {
   return seasonalCampaign(date).label === christmasCampaignLabel;
@@ -20,6 +21,7 @@ export function seasonalCampaign(date = new Date()) {
       title:'O carinho também está no que vestimos.',
       body:'Para presentear e compartilhar a ceia em família. Consulte tamanhos, disponibilidade e prazos de atendimento antes de combinar sua compra.',
       babyProductHandles:[
+        featuredDressHandle,
         'jardineira-cargo-listras-azuis-pv26-27ge009bb',
         'shorts-algodao-rosa',
         'vestido-casinha-abelha-azul-vlt-nad004bb',

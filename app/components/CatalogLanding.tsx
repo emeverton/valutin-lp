@@ -2,9 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { getCatalogProducts } from "../lib/editor/catalog-store";
 import type { CatalogItem } from "../lib/catalog-individual";
-import { categoryHref, departments, matchesCatalogCategory, productCategories } from "../lib/catalog-navigation";
+import { categoryHref, departments, matchesCatalogCategory, productCategories, productHref } from "../lib/catalog-navigation";
 import { catalogImageClass } from "../lib/catalog-image";
-import { christmasCollectionHref, isChristmasCampaignActive } from "../lib/seasonal";
+import { christmasCollectionHref, featuredDressHandle, isChristmasCampaignActive } from "../lib/seasonal";
 
 const departmentImages: Record<string, string> = {
   bebe: "macacao-tricoline-listra-sage",
@@ -31,6 +31,7 @@ function imageFor(catalogProducts: CatalogItem[], slug: string, preferredHandle:
 
 export default async function CatalogLanding() {
   const catalogProducts = await getCatalogProducts();
+  const featuredDress = catalogProducts.find((product) => product.handle === featuredDressHandle);
   return <div className="bg-white pb-24">
     <div className="mx-auto max-w-[1440px] px-4 pt-9 sm:px-7 sm:pt-12 lg:px-10">
       <div className="flex flex-col gap-8 border-b border-ink/15 pb-9 lg:flex-row lg:items-end lg:justify-between">
@@ -54,6 +55,18 @@ export default async function CatalogLanding() {
           </div>
           <div className="relative aspect-[5/2] sm:aspect-auto">
             <Image src="/media/valutin-natal-desktop.jpg" alt="" fill sizes="(min-width: 1440px) 680px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+          </div>
+        </Link>
+      ) : null}
+
+      {featuredDress ? (
+        <Link href={productHref(featuredDress.handle)} prefetch={false} className="group mt-8 grid overflow-hidden border border-ink/15 bg-[#f8f4ee] sm:grid-cols-[minmax(0,18rem)_1fr]">
+          <div className="relative h-64 sm:h-72">
+            <Image src={featuredDress.displayImages[0]} alt={featuredDress.imageLabels[0]} fill sizes="(min-width: 640px) 288px, 100vw" className="object-contain" />
+          </div>
+          <div className="flex flex-col justify-center px-5 py-6 sm:px-8">
+            <h2 className="font-playfair text-3xl text-ink">{featuredDress.title}</h2>
+            <span className="mt-3 font-poppins text-xs font-medium text-brand-strong group-hover:underline group-hover:underline-offset-4">Ver vestido <span aria-hidden="true">→</span></span>
           </div>
         </Link>
       ) : null}

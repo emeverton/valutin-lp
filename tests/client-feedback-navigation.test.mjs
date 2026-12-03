@@ -42,3 +42,11 @@ test('the catalog and announcement bar link to the Christmas collection during t
   assert.match(source('app/components/CatalogLanding.tsx'), /isChristmasCampaignActive\(\) \? \(\s*<Link href=\{christmasCollectionHref\}/);
   assert.match(source('app/components/AnnouncementBar.tsx'), /isChristmasCampaignActive\(\)\s*\? <a href=\{christmasCollectionHref\}/);
 });
+
+test('the Christmas banner stays on screen and the video is opt-in', () => {
+  const hero = source('app/components/SpringSummerHero.tsx');
+  assert.match(hero, /\[christmasVideoRequested, setChristmasVideoRequested\] = useState\(false\)/);
+  assert.match(hero, /showingChristmasVideo = showingChristmas && christmasVideoRequested/);
+  assert.match(hero, /if \(showingChristmas \|\| showingFilm .*\) return;/);
+  assert.match(hero, /onEnded=\{showChristmasBanner\}/);
+});

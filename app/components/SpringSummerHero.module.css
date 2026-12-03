@@ -1,9 +1,5 @@
 .hero { position: relative; width: 100%; height: clamp(560px, 72vh, 720px); overflow: hidden; background: #eef0f0; }
 .christmas { position: absolute; z-index: 2; inset: 0; background: radial-gradient(ellipse at center, #fbefdf, #eed6bc); }
-.christmasLeaving { z-index: 4; pointer-events: none; animation: christmasFadeOut .75s ease-in-out forwards; }
-@keyframes christmasFadeOut {
-  to { opacity: 0; }
-}
 .christmasPicture { position: absolute; inset: 0; }
 .christmasImage { object-fit: contain; padding-bottom: 68px; }
 .christmasVideo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: opacity .3s ease; }
@@ -30,6 +26,7 @@
 .arrows { display: flex; gap: 6px; }
 .arrows button { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid currentColor; font-size: 18px; background: transparent; }
 .arrows button:hover { background: #213448; color: #fff; }
+.arrows .christmasVideoButton { width: auto; padding-inline: 12px; font-family: var(--font-poppins), sans-serif; font-size: 11px; white-space: nowrap; }
 .counter { font-family: var(--font-poppins), sans-serif; font-size: 9px; text-transform: uppercase; letter-spacing: .14em; }
 .hero a:focus-visible, .hero button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 @media (max-width: 767px) {
@@ -73,6 +70,5 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .christmasLeaving { animation: none; opacity: 0; }
   .hero *, .hero::after { transition: none !important; }
 }

@@ -10,8 +10,6 @@ const poster = "/media/valutin-spring-summer-carousel-poster.jpg";
 const christmasBanner = "/media/valutin-natal.jpg";
 const christmasVideo = "/media/valutin-natal-vinheta.mp4";
 const christmasMobileVideo = "/media/valutin-natal-vinheta-mobile.mp4";
-const christmasDuration = 9000;
-const christmasFrameDuration = 2000;
 const portraitDuration = 5000;
 
 export default function SpringSummerHero({ content, christmasFirst = false }: { content: PageContent; christmasFirst?: boolean }) {
@@ -19,9 +17,8 @@ export default function SpringSummerHero({ content, christmasFirst = false }: { 
   const christmasVideoRef = useRef<HTMLVideoElement>(null);
   const [motionAllowed, setMotionAllowed] = useState(false);
   const [desktop, setDesktop] = useState(false);
+  const [christmasVideoRequested, setChristmasVideoRequested] = useState(false);
   const [christmasVideoFailed, setChristmasVideoFailed] = useState(false);
-  const [christmasVideoEnded, setChristmasVideoEnded] = useState(false);
-  const [fadingChristmas, setFadingChristmas] = useState(false);
   const [playingVideo, setPlayingVideo] = useState<"christmas" | "film" | null>(null);
   const [slide, setSlide] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -32,8 +29,7 @@ export default function SpringSummerHero({ content, christmasFirst = false }: { 
   const slideCount = firstPortrait + heroPortraits.length;
   const showingChristmas = christmasFirst && slide === 0;
   const christmasVideoSource = desktop ? christmasVideo : christmasMobileVideo;
-  const showingChristmasVideo = showingChristmas && motionAllowed && !christmasVideoFailed;
-  const holdingChristmasFrame = showingChristmasVideo && christmasVideoEnded;
+  const showingChristmasVideo = showingChristmas && christmasVideoRequested && motionAllowed && !christmasVideoFailed;
   const showingFilm = slide === filmSlide && hasFilm;
   const showingPhotos = slide >= firstPortrait;
   const currentPortrait = slide - firstPortrait;
@@ -45,8 +41,7 @@ export default function SpringSummerHero({ content, christmasFirst = false }: { 
       setMotionAllowed(!preference.matches);
       if (preference.matches) {
         setPlayingVideo(null);
-        setChristmasVideoEnded(false);
-        setFadingChristmas(false);
+        setChristmasVideoRequested(false);
         if (!christmasFirst) setSlide((current) => Math.max(firstPortrait, current));
       }
     };
@@ -54,7 +49,6 @@ export default function SpringSummerHero({ content, christmasFirst = false }: { 
       setDesktop(desktopViewport.matches);
       setPlayingVideo((current) => current === "christmas" ? null : current);
       setChristmasVideoFailed(false);
-      setChristmasVideoEnded(false);
     };
     const syncVisibility = () => setPageVisible(!document.hidden);
     syncMotion();
@@ -72,7 +66,7 @@ export default function SpringSummerHero({ content, christmasFirst = false }: { 
 
   useEffect(() => {
     const element = showingChristmasVideo ? christmasVideoRef.current : videoRef.current;
-    if ((!showingFilm && !showingChristmasVideo) || !element || !motionAllowed || holdingChristmasFrame) return;
+    if ((!showingFilm && !showingChristmasVideo) || !element || !motionAllowed) return;
     if (paused || !pageVisible) { element.pause(); return; }
     let cancelled = false;
     void element.play().catch(() => {
@@ -81,26 +75,29 @@ export default function SpringSummerHero({ content, christmasFirst = false }: { 
       else setSlide(firstPortrait);
     });
     return () => { cancelled = true; };
-  }, [christmasVideoSource, firstPortrait, holdingChristmasFrame, motionAllowed, paused, pageVisible, showingChristmasVideo, showingFilm]);
+  }, [christmasVideoSource, firstPortrait, motionAllowed, paused, pageVisible, showingChristmasVideo, showingFilm]);
 
   useEffect(() => {
-    if ((showingChristmasVideo && !holdingChristmasFrame) || showingFilm || paused || !motionAllowed || !pageVisible) return;
-    const duration = showingChristmas ? (holdingChristmasFrame ? christmasFrameDuration : christmasDuration) : portraitDuration;
+    if (showingChristmas || showingFilm || paused || !motionAllowed || !pageVisible) return;
     const timer = window.setTimeout(() => {
-      if (holdingChristmasFrame) {
-        setChristmasVideoEnded(false);
-        setPlayingVideo(null);
-        setFadingChristmas(hasFilm);
-      }
       setSlide(slide + 1 < slideCount ? slide + 1 : christmasFirst ? 0 : firstPortrait);
-    }, duration);
+    }, portraitDuration);
     return () => window.clearTimeout(timer);
-  }, [slide, slideCount, christmasFirst, firstPortrait, hasFilm, showingChristmas, showingChristmasVideo, holdingChristmasFrame, showingFilm, paused, motionAllowed, pageVisible]);
+  }, [slide, slideCount, christmasFirst, firstPortrait, showingChristmas, showingFilm, paused, motionAllowed, pageVisible]);
+
+  function showChristmasBanner() {
+    setPlayingVideo(null);
+    setChristmasVideoRequested(false);
+  }
+
+  function playChristmasVideo() {
+    setPaused(false);
+    setChristmasVideoRequested(true);
+  }
 
   function navigate(direction: number) {
     setPlayingVideo(null);
-    setChristmasVideoEnded(false);
-    setFadingChristmas(false);
+    setChristmasVideoRequested(false);
     setSlide((current) => {
       if (christmasFirst) return (current + direction + slideCount) % slideCount;
       const portrait = current >= firstPortrait ? current - firstPortrait : direction > 0 ? -1 : 0;
@@ -115,22 +112,18 @@ export default function SpringSummerHero({ content, christmasFirst = false }: { 
 
   return (
     <section aria-label="Destaques do catálogo Valutin" aria-roledescription="carrossel" className={`${styles.hero} ${showingChristmas ? styles.christmasActive : ""} ${showingPhotos ? styles.photosActive : ""}`}>
-      {(showingChristmas || fadingChristmas) && (
-        <div
-          className={`${styles.christmas} ${fadingChristmas ? styles.christmasLeaving : ""}`}
-          aria-hidden={fadingChristmas}
-          onAnimationEnd={() => setFadingChristmas(false)}
-        >
+      {showingChristmas && (
+        <div className={styles.christmas}>
           <h1 className="sr-only">O Natal chegou na Valutin</h1>
           <picture className={styles.christmasPicture}>
             <source media="(min-width: 768px)" srcSet="/media/valutin-natal-desktop.jpg" />
             <Image src={christmasBanner} alt="Ilustração de Papai Noel com crianças e presentes da Valutin" fill unoptimized loading="eager" fetchPriority="high" sizes="100vw" className={styles.christmasImage} />
           </picture>
-          {(showingChristmasVideo || fadingChristmas) && (
+          {showingChristmasVideo && (
             <video ref={christmasVideoRef} src={christmasVideoSource} muted playsInline preload="auto" aria-hidden="true"
-              onPlaying={() => setPlayingVideo("christmas")} onEnded={() => setChristmasVideoEnded(true)}
+              onPlaying={() => setPlayingVideo("christmas")} onEnded={showChristmasBanner}
               onError={() => setChristmasVideoFailed(true)}
-              className={`${styles.christmasVideo} ${playingVideo === "christmas" || fadingChristmas ? "opacity-100" : "opacity-0"}`} />
+              className={`${styles.christmasVideo} ${playingVideo === "christmas" ? "opacity-100" : "opacity-0"}`} />
           )}
         </div>
       )}
@@ -164,7 +157,12 @@ export default function SpringSummerHero({ content, christmasFirst = false }: { 
         <div className={styles.arrows}>
           <button type="button" onClick={() => navigate(-1)} aria-label="Slide anterior">←</button>
           <button type="button" onClick={() => navigate(1)} aria-label="Próximo slide">→</button>
-          {motionAllowed && <button type="button" onClick={() => setPaused((value) => !value)} aria-label={paused ? "Retomar apresentação" : "Pausar apresentação"} aria-pressed={paused}>{paused ? "▶" : "Ⅱ"}</button>}
+          {motionAllowed && !showingChristmas && <button type="button" onClick={() => setPaused((value) => !value)} aria-label={paused ? "Retomar apresentação" : "Pausar apresentação"} aria-pressed={paused}>{paused ? "▶" : "Ⅱ"}</button>}
+          {showingChristmas && motionAllowed && !christmasVideoFailed && (
+            <button type="button" onClick={showingChristmasVideo ? showChristmasBanner : playChristmasVideo} className={styles.christmasVideoButton}>
+              {showingChristmasVideo ? "Voltar ao banner" : "Ver vinheta"}
+            </button>
+          )}
         </div>
         <span className={styles.counter} aria-live={paused || !motionAllowed ? "polite" : "off"}>{showingChristmas ? "Natal na Valutin" : showingFilm ? "Filme da coleção" : `${String(currentPortrait + 1).padStart(2, "0")} / ${String(heroPortraits.length).padStart(2, "0")}`}</span>
       </div>

@@ -37,7 +37,7 @@ test('baby dress category includes every baby dress and excludes other departmen
   const dresses = products.filter(product => navigation.matchesCatalogCategory(product, 'vestidos-bebe'));
   assert.deepEqual(dresses.map(product => product.handle).sort(), [
     'vestido-algodao-bordado', 'vestido-bebe-bordado-azul-kds005ct', 'vestido-bebe-listrado-laranja-ange007bb', 'vestido-bordado-azul-claro', 'vestido-bordado-creme', 'vestido-bordado-listrado-azul', 'vestido-bordado-mao-floral-azul-vlt-nad014bb', 'vestido-bordado-mao-xadrez-azul-vlt-nad014bb', 'vestido-bordado-rosa', 'vestido-bordado-verde', 'vestido-branco-casinha-abelha-vlt-josi004ct', 'vestido-casinha-abelha-azul-vlt-nad004bb', 'vestido-casinha-abelha-lilas-vlt-nad004bb', 'vestido-linho-bordado-mao-azul-vlt-nad009bb', 'vestido-linho-bordado-mao-branco-vlt-nad009bb', 'vestido-linho-bordado-mao-rosa-vlt-nad009bb', 'vestido-linho-bordado-mao-verde-vlt-nad009bb', 'vestido-listrado-laranja-pv26-27ange008ct', 'vestido-malha-estampa-exclusiva-vlt-geni012ct', 'vestido-tricoline-estampa-exclusiva-rosas-azuis',
-    'vestido-malha-floral-vlt-geni015ct', 'vestido-maternelli-vermelho-vlt-josi002ct',
+    'vestido-malha-floral-vlt-geni015ct', 'vestido-maternelli-vermelho-vlt-josi002ct', 'vestido-laise-babados-vermelho-vlt-ange009ct',
   ].sort());
   for (const product of products) {
     assert.equal(navigation.matchesCatalogCategory(product, 'vestidos-bebe'), (product.category === 'bebe' || product.additionalDepartments?.includes('bebe') === true) && product.catalogCategory === 'vestidos');
@@ -91,6 +91,22 @@ test('baby navigation and product breadcrumbs lead to the scoped category', () =
   } });
   assert.ok(menus.megaMenuSections.find(section => section.key === 'bebe').columns.flatMap(column => column.links)
     .some(link => link.label === 'Vestidos' && link.href === '/catalogo/categoria/bebe-meninas-vestido'));
+});
+
+test('red ANGE009CT offers 2A in baby dresses and 2A through 8A in children dresses', () => {
+  const products = JSON.parse(read('app/lib/catalog.json'));
+  const dresses = products.filter(product => product.reference === 'VLT ANGE009CT');
+  assert.equal(dresses.length, 1);
+  const [dress] = dresses;
+  assert.equal(dress.price, 418);
+  for (const slug of ['bebe-meninas-vestido', 'vestidos-bebe']) {
+    assert.equal(navigation.matchesCatalogCategory(dress, slug), true, slug);
+    assert.deepEqual(Array.from(navigation.productForCategory(dress, slug).sizes), ['2A']);
+  }
+  for (const slug of ['crianca-meninas-vestido', 'vestidos-crianca']) {
+    assert.equal(navigation.matchesCatalogCategory(dress, slug), true, slug);
+    assert.deepEqual(Array.from(navigation.productForCategory(dress, slug).sizes), ['2A', '4A', '6A', '8A']);
+  }
 });
 
 test('children dress navigation excludes every baby dress, including the cream dress', () => {

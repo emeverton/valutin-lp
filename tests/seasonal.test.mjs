@@ -37,11 +37,19 @@ test('Christmas includes both requested children’s outfits with their supplied
 });
 test('all catalog photos exist and every product has price data or an explicit consultation state',()=>{
  const products=JSON.parse(readFileSync(new URL('../app/lib/catalog.json',import.meta.url),'utf8'));
- assert.equal(products.length,209);assert.equal(new Set(products.map(p=>p.handle)).size,209);
+ assert.equal(products.length,210);assert.equal(new Set(products.map(p=>p.handle)).size,210);
  for(const p of products){
   assert.ok(p.price === null || p.price>0);assert.ok(p.sizes.length);
   assert.equal(p.images.length,p.imageLabels.length,`${p.handle}: labels`);
   assert.equal(p.images.length,p.displayImages.length,`${p.handle}: display images`);
   for(const photo of [...p.images,...p.displayImages])assert.ok(existsSync(new URL(`../public${photo}`,import.meta.url)),photo);
  }
+});
+test('the red laise dress is featured in the children Christmas selection',()=>{
+ const christmas=exp.seasonalCampaign(new Date('2026-12-01T12:00:00-03:00'));
+ const handle='vestido-laise-babados-vermelho-vlt-ange009ct';
+ const products=JSON.parse(readFileSync(new URL('../app/lib/catalog.json',import.meta.url),'utf8'));
+ assert.ok(christmas.productHandles.includes(handle));
+ assert.equal(christmas.babyProductHandles.includes(handle),false);
+ assert.equal(products.find(product=>product.handle===handle).category,'crianca');
 });

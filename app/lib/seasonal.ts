@@ -46,7 +46,7 @@ export function seasonalCampaign(date = new Date()) {
           ],
         },
       ],
-      productHandles:['macacao-tricoline','conjunto-camisa-shorts-verde','macacao-bordado-elefante','vestido-bordado-creme','vestido-bordado-verde','vestido-bordado-listrado-azul','vestido-linho-pregas-vermelho-ange012ct','vestido-linho-pregas-verde-ange012ct'],
+      productHandles:['macacao-tricoline','conjunto-camisa-shorts-verde','macacao-bordado-elefante','vestido-bordado-creme','vestido-laise-babados-vermelho-vlt-ange009ct','vestido-bordado-verde','vestido-bordado-listrado-azul','vestido-linho-pregas-vermelho-ange012ct','vestido-linho-pregas-verde-ange012ct'],
     };
     if(month===12)return {label:'BOAS FESTAS',title:'Novas lembranças para vestir.',body:'A família Valutin deseja boas festas. Encontre inspirações para os próximos encontros e consulte nosso atendimento.'};
   }

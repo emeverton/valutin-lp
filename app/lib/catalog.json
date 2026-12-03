@@ -5380,5 +5380,23 @@
     "images": ["/catalog/vestido-maternelli-vermelho-vlt-josi002ct-frente.png", "/catalog/vestido-maternelli-vermelho-vlt-josi002ct-costas.png"],
     "imageLabels": ["Frente com gola branca e bordado floral", "Costas com botões e laço na cintura"],
     "displayImages": ["/catalog/vestido-maternelli-vermelho-vlt-josi002ct-frente.png", "/catalog/vestido-maternelli-vermelho-vlt-josi002ct-costas.png"]
+  },
+  {
+    "title": "Vestido de Laise com Babados — Vermelho",
+    "handle": "vestido-laise-babados-vermelho-vlt-ange009ct",
+    "category": "crianca",
+    "additionalDepartments": ["bebe"],
+    "catalogCategory": "vestidos",
+    "description": "Vestido vermelho de laise floral com babados nos ombros, saia franzida e barra ondulada. As costas têm decote em V com babados e fechamento por botão.",
+    "reference": "VLT ANGE009CT",
+    "price": 418,
+    "sizes": ["2A", "4A", "6A", "8A"],
+    "sizesByDepartment": {
+      "bebe": ["2A"],
+      "crianca": ["2A", "4A", "6A", "8A"]
+    },
+    "images": ["/catalog/vestido-laise-babados-vermelho-vlt-ange009ct-frente.png", "/catalog/vestido-laise-babados-vermelho-vlt-ange009ct-costas.png"],
+    "imageLabels": ["Frente com laise floral, babados nos ombros e barra ondulada", "Costas com decote em V, babados e botão"],
+    "displayImages": ["/catalog/vestido-laise-babados-vermelho-vlt-ange009ct-frente.png", "/catalog/vestido-laise-babados-vermelho-vlt-ange009ct-costas.png"]
   }
 ]

@@ -9,6 +9,11 @@ vm.runInNewContext(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleK
 test('calendar switches in Sao Paulo through December and returns evergreen in 2027',()=>{
  for(const [date,label] of [['2026-09-20T02:59:59Z','PRIMAVERA VALUTIN'],['2026-09-20T03:00:00Z','DIA DAS CRIANÇAS'],['2026-10-12T12:00:00Z','DIA DAS CRIANÇAS'],['2026-10-13T03:00:00Z','PRIMAVERA · OCASIÕES ESPECIAIS'],['2026-11-01T03:00:00Z','CURADORIA DE FIM DE ANO'],['2026-12-01T03:00:00Z','NATAL VALUTIN'],['2026-12-26T03:00:00Z','BOAS FESTAS'],['2027-01-01T03:00:00Z','CURADORIA VALUTIN']])assert.equal(exp.seasonalCampaign(new Date(date)).label,label,date);
 });
+test('Christmas navigation follows the campaign dates in São Paulo',()=>{
+ for(const [date,active] of [['2026-12-01T02:59:59Z',false],['2026-12-01T03:00:00Z',true],['2026-12-26T02:59:59Z',true],['2026-12-26T03:00:00Z',false]]) {
+  assert.equal(exp.isChristmasCampaignActive(new Date(date)),active,date);
+ }
+});
 test('Christmas highlights the requested blue overalls, pink shorts and blue dress for babies',()=>{
  const christmas=exp.seasonalCampaign(new Date('2026-12-01T12:00:00-03:00'));
  assert.deepEqual(Array.from(christmas.babyProductHandles),[

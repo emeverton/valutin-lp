@@ -1,3 +1,11 @@
+const christmasCampaignLabel = 'NATAL VALUTIN';
+
+export const christmasCollectionHref = '/catalogo/natal-2026';
+
+export function isChristmasCampaignActive(date = new Date()) {
+  return seasonalCampaign(date).label === christmasCampaignLabel;
+}
+
 export function seasonalCampaign(date = new Date()) {
   const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year:'numeric', month:'2-digit',day:'2-digit' }).formatToParts(date);
   const value=(key:string)=>Number(parts.find(p=>p.type===key)?.value);
@@ -8,7 +16,7 @@ export function seasonalCampaign(date = new Date()) {
     if(month===10)return {label:'PRIMAVERA · OCASIÕES ESPECIAIS',title:'Para os encontros que viram lembrança.',body:'Do passeio em família às celebrações, encontre uma composição especial e consulte tamanhos com nossa equipe.'};
     if(month===11)return {label:'CURADORIA DE FIM DE ANO',title:'Os primeiros detalhes de uma celebração.',body:'Inspire-se para os encontros de fim de ano e comece a escolher os presentes de Natal. Consulte as opções disponíveis com nossa equipe.'};
     if(month===12&&day<=25)return {
-      label:'NATAL VALUTIN',
+      label:christmasCampaignLabel,
       title:'O carinho também está no que vestimos.',
       body:'Para presentear e compartilhar a ceia em família. Consulte tamanhos, disponibilidade e prazos de atendimento antes de combinar sua compra.',
       babyProductHandles:[

@@ -4,6 +4,7 @@ import { getCatalogProducts } from "../lib/editor/catalog-store";
 import type { CatalogItem } from "../lib/catalog-individual";
 import { categoryHref, departments, matchesCatalogCategory, productCategories } from "../lib/catalog-navigation";
 import { catalogImageClass } from "../lib/catalog-image";
+import { christmasCollectionHref, isChristmasCampaignActive } from "../lib/seasonal";
 
 const departmentImages: Record<string, string> = {
   bebe: "macacao-tricoline-listra-sage",
@@ -44,6 +45,18 @@ export default async function CatalogLanding() {
           <button type="submit" className="font-poppins text-xs font-medium text-brand-strong hover:text-ink">Buscar</button>
         </form>
       </div>
+
+      {isChristmasCampaignActive() ? (
+        <Link href={christmasCollectionHref} prefetch={false} className="group mt-8 grid overflow-hidden border border-ink/15 bg-[#f8f4ee] sm:grid-cols-2">
+          <div className="px-5 py-6 sm:px-8">
+            <h2 className="font-playfair text-3xl text-ink">Natal Valutin</h2>
+            <span className="mt-3 inline-block font-poppins text-xs font-medium text-brand-strong group-hover:underline group-hover:underline-offset-4">Ver a coleção de Natal <span aria-hidden="true">→</span></span>
+          </div>
+          <div className="relative aspect-[5/2] sm:aspect-auto">
+            <Image src="/media/valutin-natal-desktop.jpg" alt="" fill sizes="(min-width: 1440px) 680px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+          </div>
+        </Link>
+      ) : null}
 
       <section aria-labelledby="departments-title" className="pt-11 sm:pt-14">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">

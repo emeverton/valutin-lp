@@ -17,6 +17,18 @@ const nav = compile('app/lib/catalog-navigation.ts');
 const { catalogProducts: products } = compile('app/lib/catalog-individual.ts', { './catalog.json': JSON.parse(read('app/lib/catalog.json')) });
 const plain = value => JSON.parse(JSON.stringify(value));
 
+test('white Toscana cardigan shows the appropriate sizes in both girls sections', () => {
+  const product = products.find(item => item.handle === 'cardigan-toscana-branco-vlt-ver027ct');
+  assert.ok(product);
+  for (const [category, sizes] of [
+    ['bebe-meninas-cardigans', ['6M', '9M', '12M', '18M', '2A']],
+    ['crianca-meninas-cardigan', ['2A', '4A', '6A']],
+  ]) {
+    assert.equal(nav.matchesCatalogCategory(product, category), true);
+    assert.deepEqual(plain(nav.productForCategory(product, category).sizes), sizes);
+  }
+});
+
 test('navy shorts from the Christmas polo outfit are listed for boys with details on request', () => {
   const product = products.find(item => item.handle === 'bermuda-marinho-bolsos-frontais');
   assert.ok(product);

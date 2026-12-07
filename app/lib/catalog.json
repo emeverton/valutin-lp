@@ -1366,6 +1366,24 @@
     "displayImages": ["/catalog/cardigan-linha-azul-vlt-ver027ct.png"]
   },
   {
+    "title": "Cardigan Toscana — Branco",
+    "handle": "cardigan-toscana-branco-vlt-ver027ct",
+    "category": "bebe",
+    "additionalDepartments": ["crianca"],
+    "catalogCategory": "tricos-e-casacos",
+    "description": "Cardigan branco de tricô com tranças na frente e nas mangas, decote redondo, fechamento frontal por botões e barra com babado.",
+    "reference": "VLT VER027CT",
+    "price": 239,
+    "sizes": ["6M", "9M", "12M", "18M", "2A", "4A", "6A"],
+    "sizesByDepartment": {
+      "bebe": ["6M", "9M", "12M", "18M", "2A"],
+      "crianca": ["2A", "4A", "6A"]
+    },
+    "images": ["/catalog/cardigan-toscana-branco-vlt-ver027ct.png"],
+    "imageLabels": ["Frente do cardigan Toscana branco com tranças, botões e barra com babado"],
+    "displayImages": ["/catalog/cardigan-toscana-branco-vlt-ver027ct.png"]
+  },
+  {
     "title": "Pijama Carrinho — Azul",
     "handle": "pijama-menino-carrinho-azul",
     "category": "crianca",

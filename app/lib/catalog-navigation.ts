@@ -175,6 +175,7 @@ const babyAssignments: Record<string, BabyAssignment> = {
   "vestido-bebe-bordado-azul-kds005ct": { type: "vestido", audiences: ["meninas"] },
   "vestido-bebe-listrado-laranja-ange007bb": { type: "vestido", audiences: ["meninas"] },
   "cardigan-linha-azul-vlt-ver027ct": { type: "cardigans", audiences: ["meninas"] },
+  "cardigan-toscana-branco-vlt-ver027ct": { type: "cardigans", audiences: ["meninas"] },
 };
 
 export const babyCategories = babySections.flatMap((section) => babyTypes
@@ -251,6 +252,7 @@ const childrenAssignments: Record<string, ChildrenAssignment> = {
   "short-saia-jeans-maniaj013ct": { type: "shorts", audiences: ["meninas"] },
   "shorts-jeans-claro-laco-maniaj002ct": { type: "shorts", audiences: ["meninas"] },
   "cardigan-bordado-analu": { type: "cardigan", audiences: ["meninas"] },
+  "cardigan-toscana-branco-vlt-ver027ct": { type: "cardigan", audiences: ["meninas"] },
 };
 
 export const childrenCategories = childrenSections.flatMap((section) => childrenTypes

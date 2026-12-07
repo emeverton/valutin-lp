@@ -5472,5 +5472,23 @@
     "images": ["/catalog/macacao-curto-aviao-bordado-vermelho-pv24-25kil010bb.png"],
     "imageLabels": ["Frente do macacão vermelho com avião bordado e dois bolsos"],
     "displayImages": ["/catalog/macacao-curto-aviao-bordado-vermelho-pv24-25kil010bb.png"]
+  },
+  {
+    "title": "Vestido com Casinha de Abelha e Rosinhas — Vermelho",
+    "handle": "vestido-vermelho-casinha-abelha-vlt-josi004ct",
+    "category": "crianca",
+    "additionalDepartments": ["bebe"],
+    "catalogCategory": "vestidos",
+    "description": "Vestido vermelho com casinha de abelha no peito, rosinhas bordadas na cintura, gola e mangas com babados e saia franzida.",
+    "reference": "VLT JOSI004CT",
+    "price": 598,
+    "sizes": ["12M", "18M", "2A", "4A", "6A", "8A"],
+    "sizesByDepartment": {
+      "bebe": ["12M", "18M", "2A"],
+      "crianca": ["2A", "4A", "6A", "8A"]
+    },
+    "images": ["/catalog/vestido-vermelho-casinha-abelha-vlt-josi004ct.png"],
+    "imageLabels": ["Frente do vestido vermelho com casinha de abelha, rosinhas bordadas e babados"],
+    "displayImages": ["/catalog/vestido-vermelho-casinha-abelha-vlt-josi004ct.png"]
   }
 ]

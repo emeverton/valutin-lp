@@ -72,6 +72,7 @@ const babyAssignments: Record<string, BabyAssignment> = {
   "calca-malha-jogger-vinho-dame010ct": { type: "calcas", audiences: ["meninos"] },
   "calca-sarja-social-azul-marinho": { type: "calcas", audiences: ["meninos"] },
   "vestido-branco-casinha-abelha-vlt-josi004ct": { type: "vestido", audiences: ["meninas"] },
+  "vestido-vermelho-casinha-abelha-vlt-josi004ct": { type: "vestido", audiences: ["meninas"] },
   "vestido-maternelli-vermelho-vlt-josi002ct": { type: "vestido", audiences: ["meninas"] },
   "vestido-laise-babados-vermelho-vlt-ange009ct": { type: "vestido", audiences: ["meninas"] },
   "vestido-bordado-mao-floral-azul-vlt-nad014bb": { type: "vestido", audiences: ["meninas"] },

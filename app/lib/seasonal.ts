@@ -56,6 +56,7 @@ export function seasonalCampaign(date = new Date()) {
         'macacao-bordado-elefante',
         'vestido-bordado-creme',
         'vestido-laise-babados-vermelho-vlt-ange009ct',
+        'vestido-vermelho-casinha-abelha-vlt-josi004ct',
         'vestido-bordado-verde',
         'vestido-bordado-listrado-azul',
         'vestido-linho-pregas-vermelho-ange012ct',

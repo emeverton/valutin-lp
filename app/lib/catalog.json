@@ -5508,5 +5508,57 @@
     "images": ["/catalog/vestido-vermelho-casinha-abelha-vlt-josi004ct.png"],
     "imageLabels": ["Frente do vestido vermelho com casinha de abelha, rosinhas bordadas e babados"],
     "displayImages": ["/catalog/vestido-vermelho-casinha-abelha-vlt-josi004ct.png"]
+  },
+  {
+    "title": "Conjunto Blusa e Shorts — Libélulas e Listras Rosas",
+    "handle": "conjunto-libelulas-listras-rosas-pv26-27mar001ct",
+    "category": "bebe",
+    "catalogCategory": "bodys-e-conjuntos",
+    "description": "Conjunto com blusa branca de gola com babado e libélulas bordadas à máquina. O shorts tem listras rosas e brancas, cós elástico, bolsos frontais e babados na barra.",
+    "reference": "PV26/27MAR001CT",
+    "price": null,
+    "sizes": ["6M", "9M", "12M", "18M", "2A", "4A"],
+    "images": ["/catalog/conjunto-libelulas-listras-rosas-pv26-27mar001ct.png"],
+    "imageLabels": ["Blusa branca com libélulas bordadas à máquina e shorts com listras rosas e brancas"],
+    "displayImages": ["/catalog/conjunto-libelulas-listras-rosas-pv26-27mar001ct.png"]
+  },
+  {
+    "title": "Conjunto Blusa e Shorts — Floral com Beija-Flores",
+    "handle": "conjunto-floral-beija-flores-pv26-27mar001ct",
+    "category": "bebe",
+    "catalogCategory": "bodys-e-conjuntos",
+    "description": "Conjunto com blusa branca de gola com babado e raminho de flores bordado à mão. O shorts tem estampa de flores e beija-flores, cós elástico, bolsos frontais e babados na barra.",
+    "reference": "PV26/27MAR001CT",
+    "price": null,
+    "sizes": ["6M", "9M", "12M", "18M", "2A", "4A"],
+    "images": ["/catalog/conjunto-floral-beija-flores-pv26-27mar001ct.png"],
+    "imageLabels": ["Blusa branca com flores coloridas bordadas à mão e shorts com estampa de flores e beija-flores"],
+    "displayImages": ["/catalog/conjunto-floral-beija-flores-pv26-27mar001ct.png"]
+  },
+  {
+    "title": "Conjunto Blusa e Shorts — Floral Azul",
+    "handle": "conjunto-floral-azul-pv26-27mar001ct",
+    "category": "bebe",
+    "catalogCategory": "bodys-e-conjuntos",
+    "description": "Conjunto com blusa branca de gola com babado e raminho de flores azuis bordado à mão. O shorts tem estampa floral azul, cós elástico, bolsos frontais e babados na barra.",
+    "reference": "PV26/27MAR001CT",
+    "price": null,
+    "sizes": ["6M", "9M", "12M", "18M", "2A", "4A"],
+    "images": ["/catalog/conjunto-floral-azul-pv26-27mar001ct.png"],
+    "imageLabels": ["Blusa branca com flores azuis bordadas à mão e shorts com estampa floral azul"],
+    "displayImages": ["/catalog/conjunto-floral-azul-pv26-27mar001ct.png"]
+  },
+  {
+    "title": "Conjunto Blusa e Shorts — Florzinhas Coloridas",
+    "handle": "conjunto-florzinhas-coloridas-pv26-27mar001ct",
+    "category": "bebe",
+    "catalogCategory": "bodys-e-conjuntos",
+    "description": "Conjunto com blusa branca de gola com babado e florzinhas coloridas bordadas à mão. O shorts tem estampa floral multicolorida, cós elástico, bolsos frontais e babados na barra.",
+    "reference": "PV26/27MAR001CT",
+    "price": null,
+    "sizes": ["6M", "9M", "12M", "18M", "2A", "4A"],
+    "images": ["/catalog/conjunto-florzinhas-coloridas-pv26-27mar001ct.png"],
+    "imageLabels": ["Blusa branca com florzinhas bordadas à mão e shorts com estampa de flores coloridas"],
+    "displayImages": ["/catalog/conjunto-florzinhas-coloridas-pv26-27mar001ct.png"]
   }
 ]

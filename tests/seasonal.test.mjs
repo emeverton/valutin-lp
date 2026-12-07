@@ -41,7 +41,7 @@ test('Christmas includes both requested children’s outfits with their supplied
 });
 test('all catalog photos exist and every product has price data or an explicit consultation state',()=>{
  const products=JSON.parse(readFileSync(new URL('../app/lib/catalog.json',import.meta.url),'utf8'));
- assert.equal(products.length,216);assert.equal(new Set(products.map(p=>p.handle)).size,216);
+ assert.equal(products.length,220);assert.equal(new Set(products.map(p=>p.handle)).size,220);
  for(const p of products){
   assert.ok(p.price === null || p.price>0);assert.ok(p.sizes.length);
   assert.equal(p.images.length,p.imageLabels.length,`${p.handle}: labels`);

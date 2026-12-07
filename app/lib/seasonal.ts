@@ -23,6 +23,7 @@ export function seasonalCampaign(date = new Date()) {
       babyProductHandles:[
         featuredDressHandle,
         'macacao-curto-pima-bordado-vermelho-vlt25-bd023bb',
+        'composicao-auriel-orquidea-vermelha',
         'jardineira-cargo-listras-azuis-pv26-27ge009bb',
         'shorts-algodao-rosa',
         'vestido-casinha-abelha-azul-vlt-nad004bb',

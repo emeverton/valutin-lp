@@ -4,6 +4,7 @@ import type { CatalogItem } from "../lib/catalog-individual";
 import { productHref } from "../lib/catalog-navigation";
 import { getCatalogProducts } from "../lib/editor/catalog-store";
 import type { seasonalCampaign } from "../lib/seasonal";
+import CompositionPrices from "./CompositionPrices";
 
 export default async function SeasonalCollection({ campaign }: { campaign: ReturnType<typeof seasonalCampaign> }) {
   const handles = campaign.productHandles ?? [products[0].handle, products[3].handle, products[6].handle];
@@ -17,7 +18,9 @@ export default async function SeasonalCollection({ campaign }: { campaign: Retur
   const childOutfits = campaign.childOutfits ?? [];
   const card = (product: CatalogItem, department: "bebe" | "crianca") => {
     const detail = product.title.includes("Bordado") ? product.displayImages[1] : undefined;
-    return <a key={product.handle} href={productHref(product.handle, department === product.category ? undefined : department)} className="group block bg-white/80">
+    const isMaternity = product.category === "maternidade";
+    const departmentLabel = isMaternity ? "Maternidade" : department === "bebe" ? "Bebês" : "Crianças";
+    return <a key={product.handle} href={productHref(product.handle, isMaternity || department === product.category ? undefined : department)} className="group block bg-white/80">
       <div className="relative aspect-[4/5] overflow-hidden bg-cream">
         <Image src={product.displayImages[0]} alt={product.title} fill sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 30vw" className="object-contain transition-transform duration-500 group-hover:scale-[1.03]" />
         {detail && <div className="absolute bottom-3 right-3 h-24 w-20 overflow-hidden border-4 border-white bg-cream shadow-md">
@@ -25,9 +28,12 @@ export default async function SeasonalCollection({ campaign }: { campaign: Retur
         </div>}
       </div>
       <div className="px-1 pb-5 pt-4">
-        <p className="font-poppins text-[11px] uppercase tracking-[0.16em] text-brand-strong">{department === "bebe" ? "Bebês" : "Crianças"} · {product.title.includes("Bordado") ? "bordado em destaque" : "Natal Valutin"}</p>
+        <p className="font-poppins text-[11px] uppercase tracking-[0.16em] text-brand-strong">{departmentLabel} · {product.title.includes("Bordado") ? "bordado em destaque" : "Natal Valutin"}</p>
         <h3 className="mt-2 font-playfair text-xl leading-snug text-ink sm:text-2xl">{product.title}</h3>
-        <p className="mt-2 font-poppins text-sm text-ink/75">{product.price === null ? "Preço sob consulta" : `${product.price.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })} · preço de referência`}</p>
+        {product.componentPrices?.length ? <>
+          {product.photoNote && <p className="mt-2 font-poppins text-xs text-ink/75">{product.photoNote}</p>}
+          <CompositionPrices items={product.componentPrices} />
+        </> : <p className="mt-2 font-poppins text-sm text-ink/75">{product.price === null ? "Preço sob consulta" : `${product.price.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })} · preço de referência`}</p>}
         <p className="mt-2 font-poppins text-xs leading-relaxed text-ink/60">Consulte tamanhos e disponibilidade com nossa equipe.</p>
       </div>
     </a>;

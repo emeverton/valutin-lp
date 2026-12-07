@@ -5411,5 +5411,39 @@
     "images": ["/catalog/macacao-curto-pima-bordado-vermelho-vlt25-bd023bb.png"],
     "imageLabels": ["Frente do macacão vermelho com gola arredondada, mangas bufantes e bordado floral à mão"],
     "displayImages": ["/catalog/macacao-curto-pima-bordado-vermelho-vlt25-bd023bb.png"]
+  },
+  {
+    "title": "Composição Auriel e Orquídea — Vermelha",
+    "handle": "composicao-auriel-orquidea-vermelha",
+    "category": "maternidade",
+    "catalogCategory": "macacoes-e-jardineiras",
+    "description": "Macacão Auriel em tricô vermelho com bordado floral claro e pés fechados, combinado com body branco de gola bordada e manta Orquídea vermelha de 90 × 70 cm (50% algodão e 50% acrílico).",
+    "reference": null,
+    "price": null,
+    "sizes": ["RN", "3M", "Único"],
+    "images": ["/catalog-maternidade/composicao-auriel-orquidea-vermelha.png"],
+    "imageLabels": ["Macacão Auriel de tricô vermelho com gola do body branco e manta Orquídea vermelha"],
+    "displayImages": ["/catalog-maternidade/composicao-auriel-orquidea-vermelha.png"],
+    "photoNote": "Macacão, body e manta vendidos separadamente.",
+    "componentPrices": [
+      {
+        "title": "Macacão Auriel Vermelho",
+        "reference": "VLT DOLCE097BB",
+        "price": 459,
+        "sizes": ["RN", "3M"]
+      },
+      {
+        "title": "Body Bordado Branco",
+        "reference": "VLT DOLCE089BB",
+        "price": 198,
+        "sizes": ["RN", "3M"]
+      },
+      {
+        "title": "Manta Orquídea Vermelha",
+        "reference": "VLT DOLCE020AC",
+        "price": 399,
+        "sizes": ["Único"]
+      }
+    ]
   }
 ]

@@ -5398,5 +5398,18 @@
     "images": ["/catalog/vestido-laise-babados-vermelho-vlt-ange009ct-frente.png", "/catalog/vestido-laise-babados-vermelho-vlt-ange009ct-costas.png"],
     "imageLabels": ["Frente com laise floral, babados nos ombros e barra ondulada", "Costas com decote em V, babados e botão"],
     "displayImages": ["/catalog/vestido-laise-babados-vermelho-vlt-ange009ct-frente.png", "/catalog/vestido-laise-babados-vermelho-vlt-ange009ct-costas.png"]
+  },
+  {
+    "title": "Macacão Curto de Algodão Pima Bordado à Mão — Vermelho",
+    "handle": "macacao-curto-pima-bordado-vermelho-vlt25-bd023bb",
+    "category": "bebe",
+    "catalogCategory": "macacoes-e-jardineiras",
+    "description": "Macacão curto vermelho de algodão pima com bordado floral à mão na gola, no peito e nos bolsos. Tem mangas bufantes e fechamento entrepernas com botões de pressão.",
+    "reference": "VLT25 BD023BB",
+    "price": 498,
+    "sizes": ["3M", "6M", "9M", "12M"],
+    "images": ["/catalog/macacao-curto-pima-bordado-vermelho-vlt25-bd023bb.png"],
+    "imageLabels": ["Frente do macacão vermelho com gola arredondada, mangas bufantes e bordado floral à mão"],
+    "displayImages": ["/catalog/macacao-curto-pima-bordado-vermelho-vlt25-bd023bb.png"]
   }
 ]

@@ -22,6 +22,7 @@ export function seasonalCampaign(date = new Date()) {
       body:'Para presentear e compartilhar a ceia em família. Consulte tamanhos, disponibilidade e prazos de atendimento antes de combinar sua compra.',
       babyProductHandles:[
         featuredDressHandle,
+        'macacao-curto-pima-bordado-vermelho-vlt25-bd023bb',
         'jardineira-cargo-listras-azuis-pv26-27ge009bb',
         'shorts-algodao-rosa',
         'vestido-casinha-abelha-azul-vlt-nad004bb',

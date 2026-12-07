@@ -15,6 +15,10 @@
 
 /* Uma única base para fotos de produto: a imagem pode variar, a vitrine não. */
 .catalog-product-surface { background-color: var(--catalog-surface); }
+a.catalog-product-surface > img[src="/catalog-maternidade/composicao-auriel-orquidea-vermelha.png"] {
+  transform: scale(1.06);
+  transform-origin: 67% bottom;
+}
 .spring-look-track { scrollbar-width: none; }
 .spring-look-track::-webkit-scrollbar { display: none; }
 

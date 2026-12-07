@@ -30,10 +30,8 @@ export default async function SeasonalCollection({ campaign }: { campaign: Retur
       <div className="px-1 pb-5 pt-4">
         <p className="font-poppins text-[11px] uppercase tracking-[0.16em] text-brand-strong">{departmentLabel} · {product.title.includes("Bordado") ? "bordado em destaque" : "Natal Valutin"}</p>
         <h3 className="mt-2 font-playfair text-xl leading-snug text-ink sm:text-2xl">{product.title}</h3>
-        {product.componentPrices?.length ? <>
-          {product.photoNote && <p className="mt-2 font-poppins text-xs text-ink/75">{product.photoNote}</p>}
-          <CompositionPrices items={product.componentPrices} />
-        </> : <p className="mt-2 font-poppins text-sm text-ink/75">{product.price === null ? "Preço sob consulta" : `${product.price.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })} · preço de referência`}</p>}
+        {product.photoNote && <p className="mt-2 font-poppins text-xs text-ink/75">{product.photoNote}</p>}
+        {product.componentPrices?.length ? <CompositionPrices items={product.componentPrices} /> : <p className="mt-2 font-poppins text-sm text-ink/75">{product.price === null ? "Preço sob consulta" : `${product.price.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })} · preço de referência`}</p>}
         <p className="mt-2 font-poppins text-xs leading-relaxed text-ink/60">Consulte tamanhos e disponibilidade com nossa equipe.</p>
       </div>
     </a>;

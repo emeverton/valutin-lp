@@ -20,6 +20,7 @@ test('Christmas highlights the requested blue overalls, pink shorts and blue dre
   'vestido-maternelli-vermelho-vlt-josi002ct',
   'macacao-curto-pima-bordado-vermelho-vlt25-bd023bb',
   'composicao-auriel-orquidea-vermelha',
+  'jardineira-fleece-vermelha-vlt-ro085bb',
   'jardineira-cargo-listras-azuis-pv26-27ge009bb',
   'shorts-algodao-rosa',
   'vestido-casinha-abelha-azul-vlt-nad004bb',
@@ -39,7 +40,7 @@ test('Christmas includes both requested children’s outfits with their supplied
 });
 test('all catalog photos exist and every product has price data or an explicit consultation state',()=>{
  const products=JSON.parse(readFileSync(new URL('../app/lib/catalog.json',import.meta.url),'utf8'));
- assert.equal(products.length,212);assert.equal(new Set(products.map(p=>p.handle)).size,212);
+ assert.equal(products.length,213);assert.equal(new Set(products.map(p=>p.handle)).size,213);
  for(const p of products){
   assert.ok(p.price === null || p.price>0);assert.ok(p.sizes.length);
   assert.equal(p.images.length,p.imageLabels.length,`${p.handle}: labels`);

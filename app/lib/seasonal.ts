@@ -24,6 +24,7 @@ export function seasonalCampaign(date = new Date()) {
         featuredDressHandle,
         'macacao-curto-pima-bordado-vermelho-vlt25-bd023bb',
         'composicao-auriel-orquidea-vermelha',
+        'jardineira-fleece-vermelha-vlt-ro085bb',
         'jardineira-cargo-listras-azuis-pv26-27ge009bb',
         'shorts-algodao-rosa',
         'vestido-casinha-abelha-azul-vlt-nad004bb',

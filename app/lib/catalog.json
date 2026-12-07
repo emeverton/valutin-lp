@@ -5445,5 +5445,19 @@
         "sizes": ["Único"]
       }
     ]
+  },
+  {
+    "title": "Jardineira Curta de Fleece — Vermelha",
+    "handle": "jardineira-fleece-vermelha-vlt-ro085bb",
+    "category": "bebe",
+    "catalogCategory": "macacoes-e-jardineiras",
+    "description": "Jardineira curta de fleece vermelho com alças abotoadas, bolsos frontais e botões de pressão entrepernas. O body branco da foto é vendido separadamente.",
+    "reference": "VLT RO085BB",
+    "price": 219,
+    "sizes": ["6M", "9M", "12M", "18M", "2A"],
+    "images": ["/catalog/jardineira-fleece-vermelha-vlt-ro085bb.png"],
+    "imageLabels": ["Jardineira vermelha de fleece com body branco vendido separadamente"],
+    "displayImages": ["/catalog/jardineira-fleece-vermelha-vlt-ro085bb.png"],
+    "photoNote": "Body branco vendido separadamente."
   }
 ]

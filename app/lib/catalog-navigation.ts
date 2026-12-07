@@ -153,6 +153,7 @@ const babyAssignments: Record<string, BabyAssignment> = {
   "jardineira-carrinhos": { type: "jardineira", audiences: ["meninos"] },
   "jardineira-cargo-listras-bege-pv26-27ge009bb": { type: "jardineira", audiences: ["meninos"] },
   "jardineira-cargo-listras-azuis-pv26-27ge009bb": { type: "jardineira", audiences: ["meninos"] },
+  "jardineira-fleece-vermelha-vlt-ro085bb": { type: "jardineira", audiences: ["meninos"] },
   "jardineira-cargo-azul-espinha-de-peixe-pv26-27ge009bb": { type: "jardineira", audiences: ["meninos"] },
   "macacao-bordado-azul": { type: "macacao", audiences: ["meninos", "meninas"] },
   "macacao-bordado-rosa-floral": { type: "macacao", audiences: ["meninas"] },

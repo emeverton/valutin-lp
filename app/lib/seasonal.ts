@@ -25,6 +25,7 @@ export function seasonalCampaign(date = new Date()) {
         'macacao-curto-pima-bordado-vermelho-vlt25-bd023bb',
         'composicao-auriel-orquidea-vermelha',
         'jardineira-fleece-vermelha-vlt-ro085bb',
+        'macacao-curto-aviao-bordado-vermelho-pv24-25kil010bb',
         'jardineira-cargo-listras-azuis-pv26-27ge009bb',
         'shorts-algodao-rosa',
         'vestido-casinha-abelha-azul-vlt-nad004bb',
@@ -49,7 +50,19 @@ export function seasonalCampaign(date = new Date()) {
           ],
         },
       ],
-      productHandles:['macacao-tricoline','conjunto-camisa-shorts-verde','macacao-bordado-elefante','vestido-bordado-creme','vestido-laise-babados-vermelho-vlt-ange009ct','vestido-bordado-verde','vestido-bordado-listrado-azul','vestido-linho-pregas-vermelho-ange012ct','vestido-linho-pregas-verde-ange012ct'],
+      productHandles:[
+        'macacao-tricoline',
+        'conjunto-camisa-shorts-verde',
+        'macacao-bordado-elefante',
+        'vestido-bordado-creme',
+        'vestido-laise-babados-vermelho-vlt-ange009ct',
+        'vestido-bordado-verde',
+        'vestido-bordado-listrado-azul',
+        'vestido-linho-pregas-vermelho-ange012ct',
+        'vestido-linho-pregas-verde-ange012ct',
+        'vestido-malha-floral-vlt-geni015ct-off-white',
+        'vestido-floral-gola-verde',
+      ],
     };
     if(month===12)return {label:'BOAS FESTAS',title:'Novas lembranças para vestir.',body:'A família Valutin deseja boas festas. Encontre inspirações para os próximos encontros e consulte nosso atendimento.'};
   }

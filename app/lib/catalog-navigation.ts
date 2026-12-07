@@ -103,6 +103,7 @@ const babyAssignments: Record<string, BabyAssignment> = {
   "body-algodao-gola-babado-off-white-vlt-mar030bb": { type: "body", audiences: ["meninas"] },
   "macacao-suedine-bordado-mao-carrinho-azul-vlt-mar0106bb": { type: "macacao", audiences: ["meninos"] },
   "macacao-curto-pima-bordado-vermelho-vlt25-bd023bb": { type: "macacao", audiences: ["meninas"] },
+  "macacao-curto-aviao-bordado-vermelho-pv24-25kil010bb": { type: "macacao", audiences: ["meninos"] },
   "macacao-suedine-elefantinhos-verde-vlt-dbela002bb": { type: "macacao", audiences: ["meninos"] },
   "vestido-tricoline-estampa-exclusiva-rosas-azuis": { type: "vestido", audiences: ["meninas"] },
   "macacao-suedine-ovelhinhas-azul-vlt-dbela002bb": { type: "macacao", audiences: ["meninos"] },

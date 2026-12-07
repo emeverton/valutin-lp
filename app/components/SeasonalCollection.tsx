@@ -8,8 +8,10 @@ import CompositionPrices from "./CompositionPrices";
 
 export default async function SeasonalCollection({ campaign }: { campaign: ReturnType<typeof seasonalCampaign> }) {
   const handles = campaign.productHandles ?? [products[0].handle, products[3].handle, products[6].handle];
-  const featured = handles.map(handle => products.find(product => product.handle === handle)).filter((product): product is (typeof products)[number] => Boolean(product));
   const catalog = campaign.babyProductHandles ? await getCatalogProducts() : [];
+  const featured = handles
+    .map(handle => catalog.find(product => product.handle === handle) ?? products.find(product => product.handle === handle))
+    .filter((product): product is CatalogItem => Boolean(product));
   const featuredBabyPieces = (campaign.babyProductHandles ?? [])
     .map(handle => catalog.find(product => product.handle === handle))
     .filter((product): product is CatalogItem => Boolean(product));

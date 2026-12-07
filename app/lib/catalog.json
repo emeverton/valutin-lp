@@ -5459,5 +5459,18 @@
     "imageLabels": ["Jardineira vermelha de fleece com body branco vendido separadamente"],
     "displayImages": ["/catalog/jardineira-fleece-vermelha-vlt-ro085bb.png"],
     "photoNote": "Body branco vendido separadamente."
+  },
+  {
+    "title": "Macacão Curto com Avião Bordado — Vermelho",
+    "handle": "macacao-curto-aviao-bordado-vermelho-pv24-25kil010bb",
+    "category": "bebe",
+    "catalogCategory": "macacoes-e-jardineiras",
+    "description": "Macacão curto vermelho com avião e nuvens bordados no peito, mangas curtas e dois bolsos frontais. Tem botões de pressão no ombro e entre as pernas.",
+    "reference": "PV24/25KIL010BB",
+    "price": 164,
+    "sizes": ["3M", "6M", "9M", "12M", "18M", "2A"],
+    "images": ["/catalog/macacao-curto-aviao-bordado-vermelho-pv24-25kil010bb.png"],
+    "imageLabels": ["Frente do macacão vermelho com avião bordado e dois bolsos"],
+    "displayImages": ["/catalog/macacao-curto-aviao-bordado-vermelho-pv24-25kil010bb.png"]
   }
 ]

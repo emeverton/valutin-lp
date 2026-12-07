@@ -21,6 +21,7 @@ test('Christmas highlights the requested blue overalls, pink shorts and blue dre
   'macacao-curto-pima-bordado-vermelho-vlt25-bd023bb',
   'composicao-auriel-orquidea-vermelha',
   'jardineira-fleece-vermelha-vlt-ro085bb',
+  'macacao-curto-aviao-bordado-vermelho-pv24-25kil010bb',
   'jardineira-cargo-listras-azuis-pv26-27ge009bb',
   'shorts-algodao-rosa',
   'vestido-casinha-abelha-azul-vlt-nad004bb',
@@ -40,7 +41,7 @@ test('Christmas includes both requested children’s outfits with their supplied
 });
 test('all catalog photos exist and every product has price data or an explicit consultation state',()=>{
  const products=JSON.parse(readFileSync(new URL('../app/lib/catalog.json',import.meta.url),'utf8'));
- assert.equal(products.length,213);assert.equal(new Set(products.map(p=>p.handle)).size,213);
+ assert.equal(products.length,214);assert.equal(new Set(products.map(p=>p.handle)).size,214);
  for(const p of products){
   assert.ok(p.price === null || p.price>0);assert.ok(p.sizes.length);
   assert.equal(p.images.length,p.imageLabels.length,`${p.handle}: labels`);
@@ -55,4 +56,10 @@ test('the red laise dress is featured in the children Christmas selection',()=>{
  assert.ok(christmas.productHandles.includes(handle));
  assert.equal(christmas.babyProductHandles.includes(handle),false);
  assert.equal(products.find(product=>product.handle===handle).category,'crianca');
+});
+test('the Christmas selection uses the off-white floral dress and the green collar dress',()=>{
+ const christmas=exp.seasonalCampaign(new Date('2026-12-01T12:00:00-03:00'));
+ assert.ok(christmas.productHandles.includes('vestido-malha-floral-vlt-geni015ct-off-white'));
+ assert.ok(christmas.productHandles.includes('vestido-floral-gola-verde'));
+ assert.ok(!christmas.productHandles.includes('vestido-malha-floral-vlt-geni015ct-azul-marinho'));
 });

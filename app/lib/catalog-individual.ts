@@ -2,9 +2,9 @@ import type { CompositionItem } from "./catalog-composition";
 import sourceProducts from "./catalog.json";
 
 type SourceProduct = (typeof sourceProducts)[number];
-type EditablePiece<T> = T extends unknown ? Omit<T, "price" | "sizesByDepartment"> & { price: number | null; photoNote?: string; componentPrices?: CompositionItem[]; sizesByDepartment?: Partial<Record<string, string[]>>; stock?: Record<string, number> | null; collection?: "primavera-verao" | "geral"; sourceHandle?: string; linxSku?: string; linxSkus?: Record<string, string> } : never;
+type EditablePiece<T> = T extends unknown ? Omit<T, "price" | "sizesByDepartment"> & { price: number | null; photoNote?: string; componentPrices?: CompositionItem[]; sizesByDepartment?: Partial<Record<string, string[]>>; babyPhoto?: string; stock?: Record<string, number> | null; collection?: "primavera-verao" | "geral"; sourceHandle?: string; linxSku?: string; linxSkus?: Record<string, string> } : never;
 export type CatalogItem = EditablePiece<SourceProduct>;
-type Piece = { suffix: string; title: string; imageIndices: number[] };
+type Piece = { suffix: string; title: string; imageIndices: number[]; babyPhoto?: string };
 
 // Each distinct color/print gets its own catalog card. Photos listed together
 // below are alternate views of that same piece, not selectable variants.
@@ -16,6 +16,11 @@ const piecesByProduct: Record<string, Piece[]> = {
   "vestido-malha-floral-vlt-geni015ct": [
     { suffix: "azul-marinho", title: "Vestido de Malha Floral — Azul-marinho", imageIndices: [0] },
     { suffix: "off-white", title: "Vestido de Malha Floral — Off-white", imageIndices: [1] },
+  ],
+  "vestido-tres-marias-vlt-geni015ct": [
+    { suffix: "borboletas-azuis", title: "Vestido Três Marias — Borboletas Azuis", imageIndices: [0], babyPhoto: "/catalog/vestido-tres-marias-vlt-geni015ct-borboletas-azuis-bebe.png" },
+    { suffix: "floral-pessego", title: "Vestido Três Marias — Floral Pêssego", imageIndices: [1], babyPhoto: "/catalog/vestido-tres-marias-vlt-geni015ct-floral-pessego-bebe.png" },
+    { suffix: "floral-pink", title: "Vestido Três Marias — Floral Pink", imageIndices: [2] },
   ],
   "conjunto-body-polo-shorts-pv26-27ge012bb": [
     { suffix: "rosa", title: "Conjunto Body Polo e Shorts — Rosa", imageIndices: [0] },
@@ -118,6 +123,7 @@ export const catalogProducts: CatalogItem[] = sourceProducts.flatMap((product) =
     ...product,
     handle: `${product.handle}-${piece.suffix}`,
     sourceHandle: product.handle,
+    babyPhoto: piece.babyPhoto,
     title: piece.title,
     colors: undefined,
     colorTitle: undefined,

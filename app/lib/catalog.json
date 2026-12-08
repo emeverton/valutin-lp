@@ -2063,6 +2063,36 @@
     "displayImages": ["/catalog/vestido-malha-floral-vlt-geni015ct-azul-marinho.png", "/catalog/vestido-malha-floral-vlt-geni015ct-off-white.png"]
   },
   {
+    "title": "Vestido Três Marias de Malha",
+    "handle": "vestido-tres-marias-vlt-geni015ct",
+    "category": "crianca",
+    "additionalDepartments": ["bebe"],
+    "catalogCategory": "vestidos",
+    "description": "Vestido Três Marias de malha estampada com decote redondo, mangas curtas bufantes e saia em camadas.",
+    "reference": "VLT GENI015CT",
+    "price": 289,
+    "sizes": ["6M", "9M", "12M", "18M", "2A", "4A", "6A", "8A", "10A", "12A"],
+    "sizesByDepartment": {
+      "bebe": ["6M", "9M", "12M", "18M", "2A"],
+      "crianca": ["2A", "4A", "6A", "8A", "10A", "12A"]
+    },
+    "images": [
+      "/catalog/vestido-tres-marias-vlt-geni015ct-borboletas-azuis.png",
+      "/catalog/vestido-tres-marias-vlt-geni015ct-floral-pessego.png",
+      "/catalog/vestido-tres-marias-vlt-geni015ct-floral-pink.png"
+    ],
+    "imageLabels": [
+      "Vestido Três Marias com borboletas azuis sobre fundo claro",
+      "Vestido Três Marias com estampa floral em tom pêssego",
+      "Vestido Três Marias com estampa de flores pink"
+    ],
+    "displayImages": [
+      "/catalog/vestido-tres-marias-vlt-geni015ct-borboletas-azuis.png",
+      "/catalog/vestido-tres-marias-vlt-geni015ct-floral-pessego.png",
+      "/catalog/vestido-tres-marias-vlt-geni015ct-floral-pink.png"
+    ]
+  },
+  {
     "title": "Shorts de Fustão — Rosa",
     "handle": "shorts-fustao-rosa-pv26-27ange004ct",
     "category": "crianca",

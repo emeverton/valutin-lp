@@ -129,6 +129,7 @@ const babyAssignments: Record<string, BabyAssignment> = {
   "conjunto-camiseta-shorts-basico-coqueiros-hayooqct": { type: "conjunto", audiences: ["meninos"] },
   "vestido-malha-estampa-exclusiva-vlt-geni012ct": { type: "vestido", audiences: ["meninas"] },
   "vestido-malha-floral-vlt-geni015ct": { type: "vestido", audiences: ["meninas"] },
+  "vestido-tres-marias-vlt-geni015ct": { type: "vestido", audiences: ["meninas"] },
   "vestido-listrado-laranja-pv26-27ange008ct": { type: "vestido", audiences: ["meninas"] },
   "macacao-algodao-egipcio-coral-flores": { type: "macacao", audiences: ["meninas"] },
   "macacao-tricoline": { type: "macacao", audiences: ["meninos"] },
@@ -338,10 +339,17 @@ export function productCategoryTrail(product: CategoryProduct, requestedCategory
   return [{ slug: product.category, label: categoryLabel(product.category) }, { slug: departmentCategories.find((item) => item.catalogCategory === product.catalogCategory && item.department === product.category)?.slug ?? product.catalogCategory, label: categoryLabel(product.catalogCategory) }];
 }
 
-// Keep one product while limiting the sizes offered in a department's listing and detail page.
-export function productForCategory<T extends CategoryProduct & { sizes: string[]; sizesByDepartment?: Partial<Record<string, string[]>> }>(product: T, slug?: string): T {
+// Keep a single product and apply the sizes and cover for its department.
+export function productForCategory<T extends CategoryProduct & { sizes: string[]; sizesByDepartment?: Partial<Record<string, string[]>>; babyPhoto?: string; images?: string[]; displayImages?: string[] }>(product: T, slug?: string): T {
   const department = slug === "bebe" || slug?.startsWith("bebe-") || departmentCategories.some((item) => item.slug === slug && item.department === "bebe")
     ? "bebe" : slug === "crianca" || slug?.startsWith("crianca-") || departmentCategories.some((item) => item.slug === slug && item.department === "crianca") || catalogSubcategories.some((item) => item.slug === slug && item.department === "crianca") ? "crianca" : undefined;
-  const scopedSizes = department && slug && matchesCatalogCategory(product, slug) ? product.sizesByDepartment?.[department] : undefined;
-  return scopedSizes ? { ...product, sizes: product.sizes.filter((size) => scopedSizes.includes(size)) } : product;
+  if (!department || !slug || !matchesCatalogCategory(product, slug)) return product;
+  const scopedSizes = product.sizesByDepartment?.[department];
+  const scopedProduct = scopedSizes ? { ...product, sizes: product.sizes.filter((size) => scopedSizes.includes(size)) } : product;
+  if (department !== "bebe" || !product.babyPhoto) return scopedProduct;
+  return {
+    ...scopedProduct,
+    images: [product.babyPhoto, ...(product.images?.slice(1) ?? [])],
+    displayImages: [product.babyPhoto, ...(product.displayImages?.slice(1) ?? [])],
+  };
 }

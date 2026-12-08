@@ -10,7 +10,7 @@ import { trackCatalogItemView, trackFunnel, trackProductDetailView } from "../li
 import { COOKIE_CONSENT_EVENT } from "../lib/cookie-consent";
 import { appendAttrFromSearch } from "../lib/whatsapp/attr-merge";
 import { useCatalogProducts } from "./CatalogMediaProvider";
-import { babyClassification, childrenClassification, categoryHref, matchesCatalogCategory, productCategoryTrail, productHref } from "../lib/catalog-navigation";
+import { babyClassification, childrenClassification, categoryHref, matchesCatalogCategory, productCategoryTrail, productForCategory, productHref } from "../lib/catalog-navigation";
 import { catalogImageClass } from "../lib/catalog-image";
 
 const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
@@ -144,13 +144,14 @@ export default function ProductDetail({ product, categoryTrail = productCategory
             {variants.map((variant) => {
               const selected = variant.handle === product.handle;
               const category = categoryContext && matchesCatalogCategory(variant, categoryContext) ? categoryContext : undefined;
+              const photo = productForCategory(variant, category).displayImages[0];
               return <Link
                 key={variant.handle}
                 href={productHref(variant.handle, category)}
                 aria-current={selected ? "page" : undefined}
                 title={variant.title}
                 className={`catalog-product-surface relative block h-20 w-16 overflow-hidden border p-1 transition hover:border-brand-strong ${selected ? "border-brand-strong" : "border-ink/20"}`}
-              ><Image src={variant.displayImages[0]} alt={variant.title} fill sizes="64px" className={catalogImageClass(variant.displayImages[0])}/></Link>;
+              ><Image src={photo} alt={variant.title} fill sizes="64px" className={catalogImageClass(photo)}/></Link>;
             })}
           </div>
           <p className="mt-2 font-poppins text-xs text-ink/60">{product.title} selecionado</p>

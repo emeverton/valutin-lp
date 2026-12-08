@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import vm from 'node:vm';
 
@@ -16,6 +16,27 @@ function compile(path, modules = {}) {
 const nav = compile('app/lib/catalog-navigation.ts');
 const { catalogProducts: products } = compile('app/lib/catalog-individual.ts', { './catalog.json': JSON.parse(read('app/lib/catalog.json')) });
 const plain = value => JSON.parse(JSON.stringify(value));
+
+test('Três Marias uses the baby portraits only in the baby dress section', () => {
+  const pieces = products.filter(product => product.sourceHandle === 'vestido-tres-marias-vlt-geni015ct');
+  assert.equal(pieces.length, 3);
+  for (const product of pieces) {
+    const babySection = 'bebe-meninas-vestido';
+    const childSection = 'crianca-meninas-vestido';
+    assert.equal(nav.matchesCatalogCategory(product, babySection), true);
+    assert.equal(nav.matchesCatalogCategory(product, childSection), true);
+    const baby = nav.productForCategory(product, babySection);
+    const child = nav.productForCategory(product, childSection);
+    assert.deepEqual(plain(baby.sizes), ['6M', '9M', '12M', '18M', '2A']);
+    assert.deepEqual(plain(child.sizes), ['2A', '4A', '6A', '8A', '10A', '12A']);
+    assert.deepEqual(plain(child.displayImages), plain(product.displayImages));
+    const expectedBabyPhoto = product.handle.endsWith('-floral-pink')
+      ? child.displayImages[0]
+      : child.displayImages[0].replace('.png', '-bebe.png');
+    assert.equal(baby.displayImages[0], expectedBabyPhoto);
+    assert.ok(existsSync(new URL(`../public${expectedBabyPhoto}`, import.meta.url)));
+  }
+});
 
 test('white Toscana cardigan shows the appropriate sizes in both girls sections', () => {
   const product = products.find(item => item.handle === 'cardigan-toscana-branco-vlt-ver027ct');

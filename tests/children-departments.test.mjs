@@ -30,9 +30,7 @@ test('Três Marias uses the baby portraits only in the baby dress section', () =
     assert.deepEqual(plain(baby.sizes), ['6M', '9M', '12M', '18M', '2A']);
     assert.deepEqual(plain(child.sizes), ['2A', '4A', '6A', '8A', '10A', '12A']);
     assert.deepEqual(plain(child.displayImages), plain(product.displayImages));
-    const expectedBabyPhoto = product.handle.endsWith('-floral-pink')
-      ? child.displayImages[0]
-      : child.displayImages[0].replace('.png', '-bebe.png');
+    const expectedBabyPhoto = child.displayImages[0].replace('.png', '-bebe.png');
     assert.equal(baby.displayImages[0], expectedBabyPhoto);
     assert.ok(existsSync(new URL(`../public${expectedBabyPhoto}`, import.meta.url)));
   }

@@ -382,19 +382,6 @@
     ]
   },
   {
-    "title": "Vestido Listrado Preto",
-    "handle": "vestido-listrado-preto",
-    "category": "crianca",
-    "catalogCategory": "vestidos",
-    "description": "Vestido listrado infantil. Valor e tamanhos sob consulta.",
-    "reference": "PV26/27GE001CT",
-    "price": null,
-    "sizes": ["Sob consulta"],
-    "images": ["/catalog-novidades/vestido-listrado-preto.jpeg"],
-    "imageLabels": ["Listrado preto"],
-    "displayImages": ["/catalog-novidades/vestido-listrado-preto.jpeg"]
-  },
-  {
     "title": "Bloomer Fustão",
     "handle": "bloomer-fustao",
     "category": "bebe",

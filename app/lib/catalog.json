@@ -5577,5 +5577,33 @@
     "images": ["/catalog/conjunto-florzinhas-coloridas-pv26-27mar001ct.png"],
     "imageLabels": ["Blusa branca com florzinhas bordadas à mão e shorts com estampa de flores coloridas"],
     "displayImages": ["/catalog/conjunto-florzinhas-coloridas-pv26-27mar001ct.png"]
+  },
+  {
+    "title": "Macacão Curto de Suedine 100% Algodão",
+    "handle": "macacao-curto-suedine-pv26-27dbela001bb",
+    "category": "bebe",
+    "catalogCategory": "macacoes-e-jardineiras",
+    "description": "Macacão curto de suedine 100% algodão, com mangas curtas, gola redonda e botões de pressão na nuca e entre as pernas.",
+    "reference": "PV26/27DBELA001BB",
+    "price": 198,
+    "sizes": ["3M", "6M", "9M", "12M", "18M", "2A"],
+    "images": [
+      "/catalog/macacao-curto-suedine-pv26-27dbela001bb-cavalinhos-verde.png",
+      "/catalog/macacao-curto-suedine-pv26-27dbela001bb-carrinhos-azul.png",
+      "/catalog/macacao-curto-suedine-pv26-27dbela001bb-girafa-verde.png",
+      "/catalog/macacao-curto-suedine-pv26-27dbela001bb-ursinho-azul.png"
+    ],
+    "imageLabels": [
+      "Macacão verde com três cavalinhos de balanço",
+      "Macacão azul com três carrinhos",
+      "Macacão verde com aplique de girafa",
+      "Macacão azul com aplique de ursinho listrado"
+    ],
+    "displayImages": [
+      "/catalog/macacao-curto-suedine-pv26-27dbela001bb-cavalinhos-verde.png",
+      "/catalog/macacao-curto-suedine-pv26-27dbela001bb-carrinhos-azul.png",
+      "/catalog/macacao-curto-suedine-pv26-27dbela001bb-girafa-verde.png",
+      "/catalog/macacao-curto-suedine-pv26-27dbela001bb-ursinho-azul.png"
+    ]
   }
 ]

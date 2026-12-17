@@ -5605,5 +5605,31 @@
       "/catalog/macacao-curto-suedine-pv26-27dbela001bb-girafa-verde.png",
       "/catalog/macacao-curto-suedine-pv26-27dbela001bb-ursinho-azul.png"
     ]
+  },
+  {
+    "title": "Bermuda Cargo de Fleece",
+    "handle": "bermuda-cargo-fleece-vlt-geni016ct",
+    "category": "crianca",
+    "additionalDepartments": ["bebe"],
+    "catalogCategory": "saias-shorts-e-bermudas",
+    "description": "Bermuda cargo de fleece com bolsos frontais e bolsos laterais com abas. Tem passantes no cós e fechamento frontal por botão.",
+    "reference": "VLT GENI016CT",
+    "price": 249,
+    "sizes": ["6M", "9M", "12M", "18M", "2A", "4A", "6A", "8A", "10A"],
+    "sizesByDepartment": {
+      "bebe": ["6M", "9M", "12M", "18M", "2A"],
+      "crianca": ["2A", "4A", "6A", "8A", "10A"]
+    },
+    "images": [
+      "/catalog/bermuda-cargo-fleece-vlt-geni016ct-vermelha.png",
+      "/catalog/bermuda-cargo-fleece-vlt-geni016ct-off-white.png",
+      "/catalog/bermuda-cargo-fleece-vlt-geni016ct-cinza-mescla.png"
+    ],
+    "imageLabels": ["Bermuda cargo vermelha", "Bermuda cargo off-white", "Bermuda cargo cinza mescla"],
+    "displayImages": [
+      "/catalog/bermuda-cargo-fleece-vlt-geni016ct-vermelha.png",
+      "/catalog/bermuda-cargo-fleece-vlt-geni016ct-off-white.png",
+      "/catalog/bermuda-cargo-fleece-vlt-geni016ct-cinza-mescla.png"
+    ]
   }
 ]

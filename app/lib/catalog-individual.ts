@@ -9,6 +9,11 @@ type Piece = { suffix: string; title: string; imageIndices: number[]; babyPhoto?
 // Each distinct color/print gets its own catalog card. Photos listed together
 // below are alternate views of that same piece, not selectable variants.
 const piecesByProduct: Record<string, Piece[]> = {
+  "bermuda-cargo-fleece-vlt-geni016ct": [
+    { suffix: "vermelha", title: "Bermuda Cargo de Fleece — Vermelha", imageIndices: [0] },
+    { suffix: "off-white", title: "Bermuda Cargo de Fleece — Off-white", imageIndices: [1] },
+    { suffix: "cinza-mescla", title: "Bermuda Cargo de Fleece — Cinza Mescla", imageIndices: [2] },
+  ],
   "macacao-curto-suedine-pv26-27dbela001bb": [
     { suffix: "cavalinhos-verde", title: "Macacão Curto de Suedine — Cavalinhos Verde", imageIndices: [0] },
     { suffix: "carrinhos-azul", title: "Macacão Curto de Suedine — Carrinhos Azul", imageIndices: [1] },

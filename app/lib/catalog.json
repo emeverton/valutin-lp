@@ -5631,5 +5631,18 @@
       "/catalog/bermuda-cargo-fleece-vlt-geni016ct-off-white.png",
       "/catalog/bermuda-cargo-fleece-vlt-geni016ct-cinza-mescla.png"
     ]
+  },
+  {
+    "title": "Vestido Eide Rodado de Viscose — Poá Off-white",
+    "handle": "vestido-eide-viscose-poa-vlt-geni017ct",
+    "category": "crianca",
+    "catalogCategory": "vestidos",
+    "description": "Vestido rodado de viscose com fundo off-white e poás pretos. Tem decote redondo, saia franzida e mangas com babados e acabamento vermelho.",
+    "reference": "VLT GENI017CT",
+    "price": 299,
+    "sizes": ["2A", "4A", "6A", "8A", "10A"],
+    "images": ["/catalog/vestido-eide-viscose-poa-vlt-geni017ct.png"],
+    "imageLabels": ["Vestido Eide off-white com poás pretos e babados com acabamento vermelho nas mangas"],
+    "displayImages": ["/catalog/vestido-eide-viscose-poa-vlt-geni017ct.png"]
   }
 ]

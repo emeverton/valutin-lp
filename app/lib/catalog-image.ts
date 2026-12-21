@@ -1,5 +1,6 @@
 const productFraming = [
-  { prefix: "/catalog/conjunto-body-shorts-lastex-pv26-27ge004bb-", className: "scale-[1.035]" },
+  { prefix: "/catalog/conjunto-body-shorts-lastex-pv26-27ge004bb-listras-vermelhas.png", className: "origin-[49%_center] scale-[1.06]" },
+  { prefix: "/catalog/conjunto-body-shorts-lastex-pv26-27ge004bb-", className: "scale-[1.07]" },
   { prefix: "/catalog/shorts-lastex-laco-pv26-27ge014bb-", className: "scale-[0.97]" },
 ];
 

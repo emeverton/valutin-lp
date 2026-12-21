@@ -4944,6 +4944,24 @@
     ]
   },
   {
+    "title": "Camisa Jeans de Manga Curta — Azul",
+    "handle": "camisa-jeans-manga-curta-azul-vlt-yb007ct",
+    "category": "crianca",
+    "additionalDepartments": ["bebe"],
+    "catalogCategory": "camisetas-e-camisas",
+    "description": "Camisa jeans azul de manga curta, com gola, botões frontais, bordado discreto no peito e barra arredondada.",
+    "reference": "VLT YB007CT",
+    "price": 198,
+    "sizes": ["12M", "18M", "2A", "4A", "6A", "8A"],
+    "sizesByDepartment": {
+      "bebe": ["12M", "18M", "2A"],
+      "crianca": ["2A", "4A", "6A", "8A"]
+    },
+    "images": ["/catalog/camisa-jeans-manga-curta-azul-vlt-yb007ct.png"],
+    "imageLabels": ["Frente da camisa jeans azul de manga curta com botões e bordado no peito"],
+    "displayImages": ["/catalog/camisa-jeans-manga-curta-azul-vlt-yb007ct.png"]
+  },
+  {
     "title": "Camisa Jeans — Azul",
     "handle": "camisa-jeans-azul-dame008ct",
     "category": "crianca",

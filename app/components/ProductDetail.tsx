@@ -123,7 +123,7 @@ export default function ProductDetail({ product, categoryTrail = productCategory
           </button>)}
         </div>
         <div className="catalog-product-surface relative order-1 aspect-[3/4] w-full min-w-0 overflow-hidden p-4 sm:order-2">
-          <Image src={product.displayImages[image]} alt={product.title + " — " + product.imageLabels[image]} fill priority sizes="(max-width: 1024px) 100vw, 60vw" className={catalogImageClass(product.displayImages[image])} />
+          <Image src={product.displayImages[image]} alt={product.title + " — " + product.imageLabels[image]} fill priority sizes="(max-width: 1024px) 100vw, 60vw" className={catalogImageClass(product.displayImages[image], "", categoryContext)} />
           {product.displayImages.length > 1 && <span className="absolute right-4 top-4 bg-white/95 px-3 py-2 font-poppins text-[10px] uppercase tracking-[0.12em] text-ink">{image + 1} / {product.displayImages.length}</span>}
         </div>
       </div>

@@ -66,6 +66,7 @@ type CategoryProduct = { category: string; catalogCategory: string; additionalDe
 // Classify each garment independently of its commercial fields and color.
 // A piece-level entry takes precedence over its original multi-piece record.
 const babyAssignments: Record<string, BabyAssignment> = {
+  "camisa-jeans-manga-curta-azul-vlt-yb007ct": { type: "camisetas", audiences: ["meninos"] },
   "polo-algodao-pima-pf045ct": { type: "camisetas", audiences: ["meninos"] },
   "vestido-casinha-abelha-azul-vlt-nad004bb": { type: "vestido", audiences: ["meninas"] },
   "calca-skinny-verde-dame010ct": { type: "calcas", audiences: ["meninos"] },
@@ -224,6 +225,7 @@ type ChildrenAssignment = { type: typeof childrenTypes[number]["type"]; audience
 const childrenAssignments: Record<string, ChildrenAssignment> = {
   "polo-algodao-pima-pf045ct": { type: "camisetas", audiences: ["meninos"] },
   "camisa-jeans-azul-dame008ct": { type: "camisa-batas", audiences: ["meninos"] },
+  "camisa-jeans-manga-curta-azul-vlt-yb007ct": { type: "camisa-batas", audiences: ["meninos"] },
   "calca-skinny-verde-dame010ct": { type: "calcas", audiences: ["meninos"] },
   "calca-malha-jogger-vinho-dame010ct": { type: "calcas", audiences: ["meninos"] },
   "calca-sarja-social-azul-marinho": { type: "calcas", audiences: ["meninos"] },

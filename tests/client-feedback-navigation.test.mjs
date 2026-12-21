@@ -31,6 +31,7 @@ test('the Christmas homepage shows the entry carousel before the curated collect
   assert.match(source('app/page.tsx'), /if \(isChristmasCampaignActive\(\)\) \{\s*redirect\(christmasCollectionHref\)/);
   const page = source('app/catalogo/natal-2026/page.tsx');
   assert.match(page, /<SpringSummerHero\b[^>]*christmasFirst[^>]*\/>\s*<div id="destaques"[^>]*>\s*<SeasonalCollection\b/);
+  assert.match(page, /christmasVideoEnabled=\{isChristmasCampaignActive\(\)\}/);
   for (const file of ['valutin-natal.jpg', 'valutin-natal-desktop.jpg', 'valutin-natal-vinheta.mp4', 'valutin-natal-vinheta-mobile.mp4']) {
     const media = readFileSync(new URL(`../public/media/${file}`, import.meta.url));
     assert.ok(media.length > 0, file);
@@ -46,7 +47,8 @@ test('the catalog and announcement bar link to the Christmas collection during t
 test('the Christmas banner stays on screen and the video is opt-in', () => {
   const hero = source('app/components/SpringSummerHero.tsx');
   assert.match(hero, /\[christmasVideoRequested, setChristmasVideoRequested\] = useState\(false\)/);
-  assert.match(hero, /showingChristmasVideo = showingChristmas && christmasVideoRequested/);
+  assert.match(hero, /showingChristmasVideo = showingChristmas && christmasVideoRequested && christmasVideoEnabled/);
+  assert.match(hero, /showingChristmas && christmasVideoEnabled && motionAllowed && !christmasVideoFailed/);
   assert.match(hero, /if \(showingChristmas \|\| showingFilm .*\) return;/);
   assert.match(hero, /onEnded=\{showChristmasBanner\}/);
 });

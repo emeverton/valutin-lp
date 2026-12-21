@@ -6,7 +6,7 @@ import Header from "../../components/Header";
 import SeasonalCollection from "../../components/SeasonalCollection";
 import SpringSummerHero from "../../components/SpringSummerHero";
 import { getPublishedContent } from "../../lib/editor/store";
-import { seasonalCampaign } from "../../lib/seasonal";
+import { isChristmasCampaignActive, seasonalCampaign } from "../../lib/seasonal";
 
 export const dynamic = "force-dynamic";
 
@@ -36,7 +36,11 @@ export default async function NatalValutinPage() {
     <AnnouncementBar />
     <Header />
     <main id="main-content" tabIndex={-1} className="bg-white pt-[100px] lg:pt-[142px]">
-      <SpringSummerHero content={{ ...content, heroCtaHref: "#destaques" }} christmasFirst />
+      <SpringSummerHero
+        content={{ ...content, heroCtaHref: "#destaques" }}
+        christmasFirst
+        christmasVideoEnabled={isChristmasCampaignActive()}
+      />
       <div id="destaques" className="scroll-mt-36">
         <SeasonalCollection campaign={seasonalCampaign(new Date("2026-12-01T12:00:00-03:00"))} />
       </div>

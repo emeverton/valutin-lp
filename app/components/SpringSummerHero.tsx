@@ -12,7 +12,11 @@ const christmasVideo = "/media/valutin-natal-vinheta.mp4";
 const christmasMobileVideo = "/media/valutin-natal-vinheta-mobile.mp4";
 const portraitDuration = 5000;
 
-export default function SpringSummerHero({ content, christmasFirst = false }: { content: PageContent; christmasFirst?: boolean }) {
+export default function SpringSummerHero({ content, christmasFirst = false, christmasVideoEnabled = false }: {
+  content: PageContent;
+  christmasFirst?: boolean;
+  christmasVideoEnabled?: boolean;
+}) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const christmasVideoRef = useRef<HTMLVideoElement>(null);
   const [motionAllowed, setMotionAllowed] = useState(false);
@@ -29,7 +33,7 @@ export default function SpringSummerHero({ content, christmasFirst = false }: { 
   const slideCount = firstPortrait + heroPortraits.length;
   const showingChristmas = christmasFirst && slide === 0;
   const christmasVideoSource = desktop ? christmasVideo : christmasMobileVideo;
-  const showingChristmasVideo = showingChristmas && christmasVideoRequested && motionAllowed && !christmasVideoFailed;
+  const showingChristmasVideo = showingChristmas && christmasVideoRequested && christmasVideoEnabled && motionAllowed && !christmasVideoFailed;
   const showingFilm = slide === filmSlide && hasFilm;
   const showingPhotos = slide >= firstPortrait;
   const currentPortrait = slide - firstPortrait;
@@ -158,7 +162,7 @@ export default function SpringSummerHero({ content, christmasFirst = false }: { 
           <button type="button" onClick={() => navigate(-1)} aria-label="Slide anterior">←</button>
           <button type="button" onClick={() => navigate(1)} aria-label="Próximo slide">→</button>
           {motionAllowed && !showingChristmas && <button type="button" onClick={() => setPaused((value) => !value)} aria-label={paused ? "Retomar apresentação" : "Pausar apresentação"} aria-pressed={paused}>{paused ? "▶" : "Ⅱ"}</button>}
-          {showingChristmas && motionAllowed && !christmasVideoFailed && (
+          {showingChristmas && christmasVideoEnabled && motionAllowed && !christmasVideoFailed && (
             <button type="button" onClick={showingChristmasVideo ? showChristmasBanner : playChristmasVideo} className={styles.christmasVideoButton}>
               {showingChristmasVideo ? "Voltar ao banner" : "Ver vinheta"}
             </button>

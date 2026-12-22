@@ -23,6 +23,8 @@ const piecesByProduct: Record<string, Piece[]> = {
   "macacao-curto-suedine-pv26-27dbela002bb": [
     { suffix: "lacinhos", title: "Macacão Curto de Suedine Azul — Lacinhos", imageIndices: [0] },
     { suffix: "borboleta", title: "Macacão Curto de Suedine Azul — Borboleta", imageIndices: [1] },
+    { suffix: "florzinhas-rosa", title: "Macacão Curto de Suedine Rosa — Florzinhas", imageIndices: [2] },
+    { suffix: "borboleta-rosa", title: "Macacão Curto de Suedine Rosa — Borboleta", imageIndices: [3] },
   ],
   "polo-algodao-pima-pf045ct": [
     { suffix: "branca", title: "Polo de Algodão Pima — Branca", imageIndices: [0] },

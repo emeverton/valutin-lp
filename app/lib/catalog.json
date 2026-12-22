@@ -5729,22 +5729,31 @@
     "displayImages": ["/catalog/vestido-eide-viscose-poa-vlt-geni017ct.png"]
   },
   {
-    "title": "Macacão Curto Azul de Suedine 100% Algodão",
+    "title": "Macacão Curto de Suedine 100% Algodão",
     "handle": "macacao-curto-suedine-pv26-27dbela002bb",
     "category": "bebe",
     "catalogCategory": "macacoes-e-jardineiras",
-    "description": "Macacão curto azul-claro de suedine 100% algodão, com mangas curtas, gola redonda e botões de pressão na nuca e entre as pernas.",
+    "description": "Macacão curto de suedine 100% algodão, com mangas curtas, gola redonda e botões de pressão na nuca e entre as pernas.",
     "reference": "PV26/27DBELA002BB",
     "price": 198,
     "sizes": ["3M", "6M", "9M", "12M", "18M"],
     "images": [
       "/catalog/macacao-curto-suedine-pv26-27dbela002bb-lacinhos.png",
-      "/catalog/macacao-curto-suedine-pv26-27dbela002bb-borboleta.png"
+      "/catalog/macacao-curto-suedine-pv26-27dbela002bb-borboleta.png",
+      "/catalog/macacao-curto-suedine-pv26-27dbela002bb-florzinhas-rosa.png",
+      "/catalog/macacao-curto-suedine-pv26-27dbela002bb-borboleta-rosa.png"
     ],
-    "imageLabels": ["Macacão azul-claro com três lacinhos bordados", "Macacão azul-claro com aplique de borboleta"],
+    "imageLabels": [
+      "Macacão azul-claro com três lacinhos bordados",
+      "Macacão azul-claro com aplique de borboleta",
+      "Macacão rosa com três florzinhas no peito",
+      "Macacão rosa com aplique de borboleta"
+    ],
     "displayImages": [
       "/catalog/macacao-curto-suedine-pv26-27dbela002bb-lacinhos.png",
-      "/catalog/macacao-curto-suedine-pv26-27dbela002bb-borboleta.png"
+      "/catalog/macacao-curto-suedine-pv26-27dbela002bb-borboleta.png",
+      "/catalog/macacao-curto-suedine-pv26-27dbela002bb-florzinhas-rosa.png",
+      "/catalog/macacao-curto-suedine-pv26-27dbela002bb-borboleta-rosa.png"
     ]
   }
 ]

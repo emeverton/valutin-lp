@@ -78,6 +78,8 @@ const babyAssignments: Record<string, BabyAssignment> = {
   "vestido-laise-babados-vermelho-vlt-ange009ct": { type: "vestido", audiences: ["meninas"] },
   "vestido-bordado-mao-floral-azul-vlt-nad014bb": { type: "vestido", audiences: ["meninas"] },
   "vestido-bordado-mao-xadrez-azul-vlt-nad014bb": { type: "vestido", audiences: ["meninas"] },
+  "vestido-bordado-mao-listras-rosas-vlt-nad014bb": { type: "vestido", audiences: ["meninas"] },
+  "vestido-bordado-mao-xadrez-verde-vlt-nad014bb": { type: "vestido", audiences: ["meninas"] },
   "vestido-linho-bordado-mao-branco-vlt-nad009bb": { type: "vestido", audiences: ["meninas"] },
   "vestido-linho-bordado-mao-verde-vlt-nad009bb": { type: "vestido", audiences: ["meninas"] },
   "vestido-linho-bordado-mao-rosa-vlt-nad009bb": { type: "vestido", audiences: ["meninas"] },

@@ -4672,6 +4672,32 @@
     ]
   },
   {
+    "title": "Vestido Bordado à Mão — Listras Rosas",
+    "handle": "vestido-bordado-mao-listras-rosas-vlt-nad014bb",
+    "category": "bebe",
+    "catalogCategory": "vestidos",
+    "description": "Vestido com listras finas em rosa e branco, com casinha de abelha e flores bordadas à mão ao redor do decote, mangas curtas bufantes e saia franzida.",
+    "reference": "VLT NAD014BB",
+    "price": 468,
+    "sizes": ["3M", "6M", "9M", "12M", "18M", "2A"],
+    "images": ["/catalog/vestido-bordado-mao-listras-rosas-vlt-nad014bb.png", "/catalog/vestido-bordado-mao-listras-rosas-vlt-nad014bb-detalhe.png"],
+    "imageLabels": ["Vestido listrado rosa visto de frente", "Detalhe da casinha de abelha e das flores bordadas à mão"],
+    "displayImages": ["/catalog/vestido-bordado-mao-listras-rosas-vlt-nad014bb.png", "/catalog/vestido-bordado-mao-listras-rosas-vlt-nad014bb-detalhe.png"]
+  },
+  {
+    "title": "Vestido Bordado à Mão — Xadrez Verde",
+    "handle": "vestido-bordado-mao-xadrez-verde-vlt-nad014bb",
+    "category": "bebe",
+    "catalogCategory": "vestidos",
+    "description": "Vestido xadrez em verde e branco, com casinha de abelha e flores bordadas à mão ao redor do decote, mangas curtas bufantes e saia franzida.",
+    "reference": "VLT NAD014BB",
+    "price": 468,
+    "sizes": ["3M", "6M", "9M", "12M", "18M", "2A"],
+    "images": ["/catalog/vestido-bordado-mao-xadrez-verde-vlt-nad014bb.png", "/catalog/vestido-bordado-mao-xadrez-verde-vlt-nad014bb-detalhe.png"],
+    "imageLabels": ["Vestido xadrez verde visto de frente", "Detalhe da casinha de abelha e das flores bordadas à mão"],
+    "displayImages": ["/catalog/vestido-bordado-mao-xadrez-verde-vlt-nad014bb.png", "/catalog/vestido-bordado-mao-xadrez-verde-vlt-nad014bb-detalhe.png"]
+  },
+  {
     "title": "Conjunto Blusa e Saia Bordado Floral — Branco",
     "handle": "conjunto-blusa-saia-branco-ge0011ct",
     "category": "crianca",

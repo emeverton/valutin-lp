@@ -35,7 +35,7 @@ const piecesByProduct: Record<string, Piece[]> = {
     { suffix: "off-white", title: "Vestido de Malha Floral — Off-white", imageIndices: [1] },
   ],
   "vestido-tres-marias-vlt-geni015ct": [
-    { suffix: "borboletas-azuis", title: "Vestido Três Marias — Borboletas Azuis", imageIndices: [0], babyPhoto: "/catalog/vestido-tres-marias-vlt-geni015ct-borboletas-azuis-bebe.png" },
+    { suffix: "borboletas-azuis", title: "Vestido Três Marias — Borboletas Azuis", imageIndices: [0], babyPhoto: "/catalog/vestido-tres-marias-vlt-geni015ct-borboletas-azuis-bebe-tom-ajustado.png" },
     { suffix: "floral-pessego", title: "Vestido Três Marias — Floral Pêssego", imageIndices: [1], babyPhoto: "/catalog/vestido-tres-marias-vlt-geni015ct-floral-pessego-bebe.png" },
     { suffix: "floral-pink", title: "Vestido Três Marias — Floral Pink", imageIndices: [2], babyPhoto: "/catalog/vestido-tres-marias-vlt-geni015ct-floral-pink-bebe.png" },
   ],

@@ -5,7 +5,7 @@ const productFraming = [
 ];
 
 const babyThreeMariasPhotos = new Set([
-  "/catalog/vestido-tres-marias-vlt-geni015ct-borboletas-azuis-bebe-tom-ajustado.png",
+  "/catalog/vestido-tres-marias-vlt-geni015ct-borboletas-azuis-bebe-gola-ajustada.png",
   "/catalog/vestido-tres-marias-vlt-geni015ct-floral-pessego-bebe.png",
   "/catalog/vestido-tres-marias-vlt-geni015ct-floral-pink-bebe.png",
 ]);

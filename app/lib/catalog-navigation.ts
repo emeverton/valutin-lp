@@ -69,6 +69,8 @@ const babyAssignments: Record<string, BabyAssignment> = {
   "camisa-jeans-manga-curta-azul-vlt-yb007ct": { type: "camisetas", audiences: ["meninos"] },
   "polo-algodao-pima-pf045ct": { type: "camisetas", audiences: ["meninos"] },
   "vestido-casinha-abelha-azul-vlt-nad004bb": { type: "vestido", audiences: ["meninas"] },
+  "vestido-maternelli-off-white-vlt-nad004bb": { type: "vestido", audiences: ["meninas"] },
+  "vestido-maternelli-azul-escuro-vlt-nad004bb": { type: "vestido", audiences: ["meninas"] },
   "calca-skinny-verde-dame010ct": { type: "calcas", audiences: ["meninos"] },
   "calca-malha-jogger-vinho-dame010ct": { type: "calcas", audiences: ["meninos"] },
   "calca-sarja-social-azul-marinho": { type: "calcas", audiences: ["meninos"] },

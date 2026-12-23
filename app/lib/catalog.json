@@ -5408,6 +5408,32 @@
     ]
   },
   {
+    "title": "Vestido Maternelli — Off-white",
+    "handle": "vestido-maternelli-off-white-vlt-nad004bb",
+    "category": "bebe",
+    "catalogCategory": "vestidos",
+    "description": "Vestido off-white com gola arredondada, detalhes de flores rosadas na gola e no peito, casinha de abelha, mangas bufantes e saia franzida.",
+    "reference": "VLT NAD004BB",
+    "price": 558,
+    "sizes": ["6M", "9M", "12M", "18M"],
+    "images": ["/catalog/vestido-maternelli-off-white-vlt-nad004bb.png"],
+    "imageLabels": ["Frente do vestido Maternelli off-white com gola arredondada e flores rosadas"],
+    "displayImages": ["/catalog/vestido-maternelli-off-white-vlt-nad004bb.png"]
+  },
+  {
+    "title": "Vestido Maternelli — Azul Escuro",
+    "handle": "vestido-maternelli-azul-escuro-vlt-nad004bb",
+    "category": "bebe",
+    "catalogCategory": "vestidos",
+    "description": "Vestido azul escuro com gola clara arredondada, detalhes de flores azuis na gola e no peito, casinha de abelha, mangas bufantes e saia franzida.",
+    "reference": "VLT NAD004BB",
+    "price": 558,
+    "sizes": ["6M", "9M", "12M", "18M"],
+    "images": ["/catalog/vestido-maternelli-azul-escuro-vlt-nad004bb.png"],
+    "imageLabels": ["Frente do vestido Maternelli azul escuro com gola clara arredondada e flores azuis"],
+    "displayImages": ["/catalog/vestido-maternelli-azul-escuro-vlt-nad004bb.png"]
+  },
+  {
     "title": "Bermuda com Bolsos Frontais — Azul-Marinho",
     "handle": "bermuda-marinho-bolsos-frontais",
     "category": "crianca",

@@ -14,7 +14,12 @@ const GOOGLE_PROFILE_URL = "https://www.google.com/maps?cid=1949999187998996603"
 const reviews = [
   {
     name: "Kelly Medison",
-    quote: "O tecido é maravilhoso! Fiquei encantada com tudo, desde o atendimento até a qualidade do vestido.",
+    quote: [
+      "Gente, precisei comprar um vestido pra minha filha às pressas, porque tinha comprado um pela internet e ia precisar levar na costureira pra fazer uns ajustes!",
+      "Chamei as meninas no WhatsApp e, mesmo na correria da semana de Natal, me atenderam super bem!",
+      "Eu estava naquela dúvida de mãe entre o tamanho 6 e o 8 hahaha, e elas tiveram a paciência de até gravar um vídeo do vestido pra me ajudar a escolher. No final, deu tudo certinho! ❤️",
+      "E gente, que roupas lindas! O tecido é maravilhoso! Fiquei encantada com tudo, desde o atendimento até a qualidade do vestido. Com certeza vou comprar mais vezes! 🥰",
+    ].join("\n\n"),
     href: GOOGLE_PROFILE_URL,
   },
   {
@@ -77,13 +82,13 @@ export default function SpringSummerStoreVisit({ content }: { content: PageConte
             </div>
             <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="font-poppins text-xs text-brand-strong underline underline-offset-4 hover:text-ink">Ver no Google ↗</a>
           </div>
-          <p className="mt-4 font-poppins text-xs text-ink/60">Trechos de avaliações públicas do perfil da loja no Google.</p>
+          <p className="mt-4 font-poppins text-xs text-ink/60">Avaliações públicas do perfil da loja no Google.</p>
 
           <div className="mt-7 grid gap-3">
             {reviews.map((review) => (
               <figure key={review.href} className="border border-brand/15 bg-white p-5 sm:p-6">
                 <div role="img" aria-label="5 de 5 estrelas" className="font-poppins text-base tracking-[0.16em] text-[#bc8c3d]">★★★★★</div>
-                <blockquote className="mt-3 font-playfair text-xl leading-snug text-ink">“{review.quote}”</blockquote>
+                <blockquote className="mt-3 whitespace-pre-line font-playfair text-xl leading-snug text-ink">“{review.quote}”</blockquote>
                 <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-2 font-poppins text-xs text-ink/65">
                   <span>{review.name}</span>
                   <a href={review.href} target="_blank" rel="noopener noreferrer" className="text-brand-strong underline underline-offset-4 hover:text-ink" aria-label={review.href === GOOGLE_PROFILE_URL ? "Ver perfil da Valutin no Google" : `Ver avaliação de ${review.name} no Google`}>

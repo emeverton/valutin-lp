@@ -9,8 +9,14 @@ const routes = [
   { label: "Uber", href: UBER_URL },
 ] as const;
 
-// Avaliações conferidas no perfil público da Valutin em 23/09/2026.
+const GOOGLE_PROFILE_URL = "https://www.google.com/maps?cid=1949999187998996603";
+
 const reviews = [
+  {
+    name: "Kelly Medison",
+    quote: "O tecido é maravilhoso! Fiquei encantada com tudo, desde o atendimento até a qualidade do vestido.",
+    href: GOOGLE_PROFILE_URL,
+  },
   {
     name: "Guto Meirelles",
     quote: "Ótima loja de roupas infantis",
@@ -27,8 +33,6 @@ const reviews = [
     href: "https://share.google/FVEkVCN50L646Dwt3",
   },
 ] as const;
-
-const GOOGLE_PROFILE_URL = "https://www.google.com/maps?cid=1949999187998996603";
 
 export default function SpringSummerStoreVisit({ content }: { content: PageContent }) {
   return (
@@ -73,7 +77,7 @@ export default function SpringSummerStoreVisit({ content }: { content: PageConte
             </div>
             <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="font-poppins text-xs text-brand-strong underline underline-offset-4 hover:text-ink">Ver no Google ↗</a>
           </div>
-          <p className="mt-4 font-poppins text-xs text-ink/60">Avaliações públicas do perfil da loja no Google, consultadas em 23/09/2026.</p>
+          <p className="mt-4 font-poppins text-xs text-ink/60">Trechos de avaliações públicas do perfil da loja no Google.</p>
 
           <div className="mt-7 grid gap-3">
             {reviews.map((review) => (
@@ -82,7 +86,9 @@ export default function SpringSummerStoreVisit({ content }: { content: PageConte
                 <blockquote className="mt-3 font-playfair text-xl leading-snug text-ink">“{review.quote}”</blockquote>
                 <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-2 font-poppins text-xs text-ink/65">
                   <span>{review.name}</span>
-                  <a href={review.href} target="_blank" rel="noopener noreferrer" className="text-brand-strong underline underline-offset-4 hover:text-ink" aria-label={`Ver avaliação de ${review.name} no Google`}>Avaliação no Google ↗</a>
+                  <a href={review.href} target="_blank" rel="noopener noreferrer" className="text-brand-strong underline underline-offset-4 hover:text-ink" aria-label={review.href === GOOGLE_PROFILE_URL ? "Ver perfil da Valutin no Google" : `Ver avaliação de ${review.name} no Google`}>
+                    {review.href === GOOGLE_PROFILE_URL ? "Perfil no Google ↗" : "Avaliação no Google ↗"}
+                  </a>
                 </figcaption>
               </figure>
             ))}

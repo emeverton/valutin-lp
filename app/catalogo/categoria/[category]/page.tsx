@@ -62,7 +62,7 @@ export default async function CategoryPage({ params }: { params: { category: str
   };
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
-    <a href="#main-content" className="skip-link">Pular para o conteúdo</a><GtmSnippet/><AnnouncementBar/><Header fromCatalog={!selectionLanding}/>
+    <a href="#main-content" className="skip-link">Pular para o conteúdo</a><GtmSnippet/><AnnouncementBar showStoreClosure /><Header fromCatalog={!selectionLanding}/>
     <main id="main-content" tabIndex={-1} className="pt-[142px]">
       {selectionLanding ? <DepartmentSelection section={params.category} department={selectionDepartment}/> : <Catalog initialCategory={params.category} heading={label} />}
       {dollExamples.length > 0 && <section className="mx-auto max-w-3xl px-4 pb-16 sm:px-7" aria-labelledby="doll-examples-title">

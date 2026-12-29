@@ -3,6 +3,14 @@ const christmasCampaignLabel = 'NATAL VALUTIN';
 export const christmasCollectionHref = '/catalogo/natal-2026';
 export const featuredDressHandle = 'vestido-maternelli-vermelho-vlt-josi002ct';
 
+const yearEndClosureNoticeStart = Date.parse('2026-12-29T00:00:00-03:00');
+const yearEndClosureNoticeEnd = Date.parse('2027-01-04T00:00:00-03:00');
+
+export function isYearEndClosureNoticeActive(date = new Date()) {
+  const time = date.getTime();
+  return time >= yearEndClosureNoticeStart && time < yearEndClosureNoticeEnd;
+}
+
 export function isChristmasCampaignActive(date = new Date()) {
   return seasonalCampaign(date).label === christmasCampaignLabel;
 }

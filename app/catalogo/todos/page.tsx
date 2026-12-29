@@ -12,5 +12,5 @@ export const metadata: Metadata = {
 };
 
 export default function AllProductsPage() {
-  return <><a href="#main-content" className="skip-link">Pular para o conteúdo</a><GtmSnippet/><AnnouncementBar/><Header fromCatalog/><main id="main-content" tabIndex={-1} className="bg-white pt-[142px]"><Catalog heading="Todas as peças" /></main><Footer/></>;
+  return <><a href="#main-content" className="skip-link">Pular para o conteúdo</a><GtmSnippet/><AnnouncementBar showStoreClosure /><Header fromCatalog/><main id="main-content" tabIndex={-1} className="bg-white pt-[142px]"><Catalog heading="Todas as peças" /></main><Footer/></>;
 }

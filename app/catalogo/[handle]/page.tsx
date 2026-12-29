@@ -66,6 +66,6 @@ export default async function ProductPage({ params, searchParams }: { params: { 
   };
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
-    <a href="#main-content" className="skip-link">Pular para o conteúdo</a><GtmSnippet/><AnnouncementBar/><Header/><main id="main-content" tabIndex={-1} className="pt-[142px]"><ProductDetail product={product} categoryTrail={categoryTrail} categoryContext={categoryContext} matchingPiece={matchingPiece && { handle: matchingPiece.handle, title: matchingPiece.title }}/></main><Footer/>
+    <a href="#main-content" className="skip-link">Pular para o conteúdo</a><GtmSnippet/><AnnouncementBar showStoreClosure /><Header/><main id="main-content" tabIndex={-1} className="pt-[142px]"><ProductDetail product={product} categoryTrail={categoryTrail} categoryContext={categoryContext} matchingPiece={matchingPiece && { handle: matchingPiece.handle, title: matchingPiece.title }}/></main><Footer/>
   </>;
 }

@@ -14,6 +14,15 @@ test('Christmas navigation follows the campaign dates in São Paulo',()=>{
   assert.equal(exp.isChristmasCampaignActive(new Date(date)),active,date);
  }
 });
+test('year-end closure notice runs through January 3 in São Paulo', () => {
+ for (const [date, active] of [
+  ['2026-12-29T02:59:59Z', false],
+  ['2026-12-29T03:00:00Z', true],
+  ['2026-12-30T03:00:00Z', true],
+  ['2027-01-04T02:59:59Z', true],
+  ['2027-01-04T03:00:00Z', false],
+ ]) assert.equal(exp.isYearEndClosureNoticeActive(new Date(date)), active, date);
+});
 test('Christmas highlights the requested blue overalls, pink shorts and blue dress for babies',()=>{
  const christmas=exp.seasonalCampaign(new Date('2026-12-01T12:00:00-03:00'));
  assert.deepEqual(Array.from(christmas.babyProductHandles),[

@@ -97,7 +97,7 @@ function SpringSummerView({ content, isPreview, seasonalProducts }: { content: P
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
     <a href="#main-content" className="skip-link">Pular para o conteúdo</a>
     <GtmSnippet />
-    <AnnouncementBar />
+    <AnnouncementBar showStoreClosure />
     <Header />
     <main id="main-content" tabIndex={-1} className="bg-white pt-[100px] lg:pt-[142px]" style={{ "--color-brand-strong": content.themeAccent } as React.CSSProperties}>
       <section aria-label="Coleção Primavera–Verão Valutin">

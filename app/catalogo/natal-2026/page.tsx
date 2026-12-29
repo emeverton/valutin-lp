@@ -33,7 +33,7 @@ export default async function NatalValutinPage() {
   return <>
     <a href="#main-content" className="skip-link">Pular para o conteúdo</a>
     <GtmSnippet />
-    <AnnouncementBar />
+    <AnnouncementBar showStoreClosure />
     <Header />
     <main id="main-content" tabIndex={-1} className="bg-white pt-[100px] lg:pt-[142px]">
       <SpringSummerHero
